@@ -35,7 +35,7 @@ At login, chat shows "v1.0.0 ready". Type `/omw` to open the map and the search,
 
 ## Help with a route that looks wrong
 
-`/omw report` opens a report to copy. `/omw floor`, `/omw arrow` and `/omw travel why` print what the add-on thinks about where you are, where the arrow aims and why it picked a flight or a walk. Then open a [new issue](https://github.com/kystopz89/OnMyWayGPS/issues/new/choose) and paste the output of `/omw report`.
+`/omw report` opens a report to copy. `/omw floor`, `/omw arrow` and `/omw travel why` print what the add-on thinks about where you are, where the arrow aims and why it picked a flight or a walk. Include the output of `/omw report` when you report a problem on the add-on's [CurseForge page](https://www.curseforge.com/projects/1827482).
 
 ## What changed
 
