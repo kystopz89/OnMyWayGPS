@@ -1,0 +1,17 @@
+-- walks along the route's own line to and from known people on upper floors: is the height right on the way and at the end, does the stop end where it should
+loadf('eventlib.lua') local FL,Nav=ns.Floors,ns.Nav local sqrt=math.sqrt loadf(ADDONDIR..'/Data/NpcHeights.lua') local WG=ns.WalkGrid ns.db.walkGrid=true WG.Load() ns.RoadPref=function() return {road=.12,h=.3} end
+hooksecurefunc=nil loadf(ADDONDIR..'/Travel.lua') ns.InitTravel() IsFalling=function() return false end IsSwimming=function() return false end math.randomseed(4)
+local C=tonumber(os.getenv('MAPS')) if C==0 then Trip('w',0,2250,280,0,2100,300,{more=1}) else Trip('w',1,1553.6,-4381.9,1,1560,-4390,{more=1}) end ns.Print=function() end
+local s,ids=ns.npcSpots[C],ns.npcIds[C] local L={} for i=1,#s,3 do local x,y,z=s[i],s[i+1],s[i+2] local zs=WG.CellZs(C,x,y) or {} local lo=1e9 for _,q in ipairs(zs) do lo=math.min(lo,q) end if #zs>=2 and z-lo>5 then L[#L+1]={x,y,z,ids[(i+2)/3]} end end
+for i=#L,2,-1 do local j=math.random(i) L[i],L[j]=L[j],L[i] end if C==1 then table.insert(L,1,{-1197.2,29.7,176.9,2995}) end
+local t0=os.clock() local T={up={n=0,e=0,ok=0,st=0,early=0,hold=0},down={n=0,e=0,ok=0,st=0,early=0,hold=0}} local ex={}
+for _,q in ipairs(L) do if os.clock()-t0>50 then break end for _,dir in ipairs{'up','down'} do local a=math.random()*6.28 local ox,oy=q[1]+60*math.cos(a),q[2]+60*math.sin(a) local sx,sy,sz,stop
+ if dir=='up' then sx,sy=ox,oy stop=STOP(C,q[1],q[2],'P') stop.point=nil stop.npc=q[4] stop.npcName='P' else sx,sy,sz=q[1],q[2],q[3] stop=STOP(C,ox,oy,'G') end
+ Nav.Stop() PUT(C,sx,sy) local m=ZONE(C,sx,sy) FL.Track(C,sx+500,sy,m,.5,.5) FL.Landed(C,sx,sy,sz) for _=1,3 do TICK() FL.Track(C,sx,sy,m,.5,.5) end Nav.Start({stop,STOP(C,ox-300,oy,'After')}) local r=Nav.Route() for _=1,500 do TICK() Upd() if r.paths[1]~=nil then break end end
+ local p=r.paths[1] local good=type(p)=='table' and #p>3 and not r.straight[1] and not Nav.HasGap(p) if good then for _,k in ipairs(p) do if k.lift then good=false end end end
+ if good and (dir=='down' or p[#p].z and math.abs((p[#p].z or p[#p-1].z)-q[3])<=4) then local W={} for i=1,#p-1 do local a_,b=p[i],p[i+1] local d=sqrt((b.x-a_.x)^2+(b.y-a_.y)^2) for t=0,d,.7 do local f=d>0 and t/d or 0 local az,bz=a_.z or b.z,b.z or a_.z W[#W+1]={a_.x+(b.x-a_.x)*f,a_.y+(b.y-a_.y)*f,az and az+(bz-az)*f,d>0 and -(b.y-a_.y)/d or 0,d>0 and (b.x-a_.x)/d or 0} end end
+  local R=T[dir] R.n=R.n+1 local st,ok,last=0,0 local ended
+  for k,w in ipairs(W) do local o=.8*math.sin(k*.13) PUT(C,w[1]+w[4]*o,w[2]+w[5]*o) TICK() FL.Track(C,w[1]+w[4]*o,w[2]+w[5]*o,m,.5,.5) Upd() if r.idx~=1 then ended=k local left=(#W-k)*.7 if dir=='up' and left>12 then R.early=R.early+1 end break end
+   if w[3] then local zs=WG.CellZs(C,w[1],w[2]) or {} local many=false for _,h in ipairs(zs) do if math.abs(h-w[3])>5 then many=true end end local h=FL.Current() local hz=h and h.z if not hz then local g=WG.NodeAt(C,w[1],w[2],nil) hz=g and select(3,WG.NodeXY(C,g)) end last=hz and math.abs(hz-w[3])<=3.5 if many then st=st+1 if last then ok=ok+1 end end end end
+  R.st=R.st+st R.ok=R.ok+ok if last~=false then R.e=R.e+1 end if not ended then R.hold=R.hold+1 if #ex<8 then ex[#ex+1]=string.format('%s %.0f,%.0f,%.0f',dir,q[1],q[2],q[3]) end end end end end
+for d,R in pairs(T) do print(os.getenv('TAG'),'map',C,d,'walks',R.n,'height right at the end',R.e,string.format('right on the way %.0f%%',100*R.ok/math.max(1,R.st)),'ended with over 12 yd to go',R.early,'never ended',R.hold) end print('   held',table.concat(ex,' | '))

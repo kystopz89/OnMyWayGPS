@@ -1,0 +1,7 @@
+-- how long one double-click's level lookup holds the game (it runs in one go), and in which function
+local clk=os.clock loadf('picksim.lua') debugprofilestop=function() return clk()*1000 end local FL,WG=ns.Floors,ns.WalkGrid local P0=print
+local T={} local function wrap(t,n) local f=t[n] if not f then return end t[n]=function(...) local a=clk() local r={f(...)} T[n]=(T[n] or 0)+clk()-a return unpack(r,1,8) end end
+for _,n in ipairs{'Enclosed','Surface','SpotLevels','NearLevels','Levels','OnlyBelow'} do wrap(FL,n) end for _,n in ipairs{'Reachable','PieceKind','MainZs'} do wrap(WG,n) end
+local B=({OG={1454,30,85,5,85},UC={1458,45,85,10,85},TB={0}})[os.getenv('BOX')] math.randomseed(3) local ms,worst={},{} local t0=clk()
+for i=1,250 do if clk()-t0>40 then break end local x,y=B[2]+math.random()*(B[3]-B[2]),B[4]+math.random()*(B[5]-B[4]) for k in pairs(T) do T[k]=0 end print=function() end local a=clk() local s=TRY('',{B[1]},x,y) local d=(clk()-a)*1000 print=P0 ms[#ms+1]=d local o={} for k,v in pairs(T) do if v>.005 then o[#o+1]=string.format('%s %.0f',k,v*1000) end end worst[#worst+1]={d,string.format('click %d at %.1f,%.1f %.0f ms: %s',i,x,y,d,table.concat(o,', '))} end
+table.sort(ms) table.sort(worst,function(p,q) return p[1]>q[1] end) print(os.getenv('BOX'),'clicks',#ms,string.format('median %.0f ms, p90 %.0f, max %.0f',ms[math.ceil(#ms/2)],ms[math.ceil(#ms*.9)],ms[#ms])) for i=1,7 do print('  ',worst[i][2]) end

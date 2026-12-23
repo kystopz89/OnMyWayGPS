@@ -1,0 +1,15 @@
+# road-vs-wall places left after the review (sim/roadwalls2.lua): x y count  side -> side  way round
+# Eastern Kingdoms (map 0)
+-1419 1673 54  -1422,1678 -> -1426,1674  way round 583 yd (straight 6)
+-1389 1453 30  -1382,1462 -> -1398,1449  way round 1774 yd (straight 21)
+-1781 1337 27  -1774,1346 -> -1778,1330  way round 1527 yd (straight 16)
+-1921 2073 13  -1918,2078 -> -1922,2066  way round 1626 yd (straight 13)
+-1575 1373 11  -1566,1382 -> -1566,1366  way round 450 yd (straight 16)
+1835 -5927 10  1842,-5918 -> 1834,-5930  way round 331 yd (straight 14)
+-1441 1453 10  -1434,1462 -> -1434,1457  way round 1857 yd (straight 5)
+-1563 1423 4  -1554,1430 -> -1566,1430  way round 330 yd (straight 12)
+-1487 1461 2  -1478,1470 -> -1478,1457  way round 1937 yd (straight 13)
+# Kalimdor (map 1)
+1384 -4342 45  1389,-4343 -> 1384,-4344  no way round
+1378 -4316 22  1381,-4315 -> 1376,-4316  no way round
+5548 -3902 9  5549,-3903 -> 5545,-3895  way round 415 yd (straight 9)

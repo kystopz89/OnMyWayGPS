@@ -1,0 +1,8 @@
+<Bindings>
+    <Binding name="OPENMAPNAVKIT_SEARCH" category="OnMyWay GPS">
+        OpenMapNavKit_ToggleSearch()
+    </Binding>
+    <Binding name="OPENMAPNAVKIT_TRIP" category="OnMyWay GPS">
+        OpenMapNavKit_ToggleTrip()
+    </Binding>
+</Bindings>

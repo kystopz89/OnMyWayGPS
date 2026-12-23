@@ -1,0 +1,52 @@
+## Interface: 16001
+## Title: OnMyWay GPS
+## Notes: Routes, trips, search and travel for the world map, with or without OpenMap. /omw
+## Author: KStopz
+## Version: 1.0.0
+## OptionalDeps: OpenMap, Questie
+## IconTexture: Interface\AddOns\OnMyWayGPS\Media\NavKit
+## Group: OnMyWayGPS
+## Category: Map
+## SavedVariables: OnMyWayGPSDB, OpenMapNavKitDB
+
+Core.lua
+Data\Terrain0.lua
+Data\Terrain1.lua
+Data\Floors0.lua
+Data\Floors1.lua
+Data\Bridges.lua
+Data\RoadLinks.lua
+Data\Travel.lua
+Data\NpcKinds.lua
+Data\NpcHeights.lua
+Data\ObjectHeights.lua
+Data\Places.lua
+Data\Areas0.lua
+Data\Areas1.lua
+Data\Instances.lua
+NavTerrain.lua
+Progress.lua
+Aboard.lua
+RideMark.lua
+Data.lua
+Destination.lua
+Entrances.lua
+Navigation.lua
+Corpse.lua
+PlaceMarks.lua
+Gates.lua
+Floors.lua
+WalkGrid.lua
+Hearth.lua
+Report.lua
+Travel.lua
+Stops.lua
+TripSave.lua
+RoutePanel.lua
+QuestMenu.lua
+MapClicks.lua
+SearchCard.lua
+Options.lua
+Welcome.lua
+Buttons.lua
+MinimapButton.lua

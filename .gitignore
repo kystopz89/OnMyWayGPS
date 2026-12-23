@@ -1,0 +1,16 @@
+# release zips are made by the workflow
+dist/
+*.zip
+# working files of the data tools
+Tools/roads/out/
+Tools/roads/build/
+Tools/roads/*-listfile.csv
+probe_out/
+__pycache__/
+*.pyc
+# WoW account and client data
+WTF/
+SavedVariables/
+.DS_Store
+Thumbs.db
+desktop.ini

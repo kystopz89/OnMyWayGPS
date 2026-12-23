@@ -1,0 +1,14 @@
+## Interface: 16001
+## Title: OnMyWay GPS: Collision Routes
+## Notes: Map data for the Collision Routes option. Loaded only while that option is on.
+## Author: KStopz
+## Version: 1.0.0
+## LoadOnDemand: 1
+## Dependencies: OnMyWayGPS
+## IconTexture: Interface\AddOns\OnMyWayGPS\Media\NavKit
+## Group: OnMyWayGPS
+## Category: Map
+
+Init.lua
+Data\WalkGrid0.lua
+Data\WalkGrid1.lua

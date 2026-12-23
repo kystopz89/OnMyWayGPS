@@ -1,0 +1,29 @@
+name: Something looks wrong
+description: A wrong route, a wrong level, an error, or a window that misbehaves.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. If you can, type `/omw report` **while you are standing where it goes wrong and the trip is still running**.
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: What did you do, what happened, and what did you expect? For a route, say where it started and where it was going.
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Output of /omw report
+      description: Type `/omw report` in the game's chat, copy everything in the box and paste it here. It holds versions, settings, where you are and your trip, but not your character's name.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots and anything else
+      description: A picture of the map with the route helps most. If the game showed a Lua error, paste it here.
+    validations:
+      required: false

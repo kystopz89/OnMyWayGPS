@@ -1,0 +1,8 @@
+# Which ground textures count as road. By default any texture whose file name contains
+# road, cobble, street, path, brick, paver, pavement or flagstone is a road.
+# Add a line "+text" to make textures whose name contains text roads too,
+# or "-text" to stop them counting. Lines starting with # are ignored.
+-entrails
+-dock
+-floorskull
++ironforgerock09browncracks

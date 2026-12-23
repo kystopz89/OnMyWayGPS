@@ -1,0 +1,12 @@
+-- routes from end to end of every line in trails.txt (TRACES: a Lua file with TRACES={{{x,y},...,c=continent,n=name},...}):
+-- how far off the nearest traced line (any of them: a ring has two halves) or other road, with today's and other map
+-- data (GRIDDIR) (HANDOVER 136). Run: TRACES=file GRIDDIR=dir/ MAPS=0,1 py h.py traced.lua   (EACH=1: a line each)
+loadf('eventlib.lua') local WG=ns.WalkGrid ns.db.walkGrid=true WG.Load() local RD,HS=tonumber(os.getenv('RD') or .25),tonumber(os.getenv('HS') or .45) ns.RoadPref=function() return {road=RD,h=HS} end local sqrt,floor=math.sqrt,math.floor
+WG.NO_MIDDLE=os.getenv('NOMID')=='1' if not os.getenv('TRACES') then print('needs TRACES') print('FAILS 0') return end loadf(os.getenv('TRACES'))
+local H={[0]={},{}} for _,t in ipairs(TRACES) do local h=H[t.c] for i=2,#t do local a,b=t[i-1],t[i] local s={a[1],a[2],b[1],b[2]} for r=floor((math.min(a[1],b[1])-20)/40),floor((math.max(a[1],b[1])+20)/40) do for c=floor((math.min(a[2],b[2])-20)/40),floor((math.max(a[2],b[2])+20)/40) do local k=r*10000+c h[k]=h[k] or {} table.insert(h[k],s) end end end end
+local function dist(c,x,y) local w=400 for _,s in ipairs(H[c][floor(x/40)*10000+floor(y/40)] or {}) do local vx,vy=s[3]-s[1],s[4]-s[2] local n=vx*vx+vy*vy local f=n>0 and math.max(0,math.min(1,((x-s[1])*vx+(y-s[2])*vy)/n)) or 0 w=math.min(w,(x-s[1]-vx*f)^2+(y-s[2]-vy*f)^2) end return sqrt(w) end
+local n,no,sum,k,near,pts,tm,L,off5=0,0,0,0,0,0,0,0,0
+for ti,t in ipairs(TRACES) do local a,b=t[1],t[#t] local len=0 for i=2,#t do len=len+sqrt((t[i][1]-t[i-1][1])^2+(t[i][2]-t[i-1][2])^2) end
+ if len>30 and len<900 and (a[1]-b[1])^2+(a[2]-b[2])^2>400 then local t0=os.clock() local p=WG.Path(t.c,a[1],a[2],nil,b[1],b[2],nil,{swimOff=false}) tm=tm+(os.clock()-t0)*1000 if not p then no=no+1 else local w,s,m,nr,l=0,0,0,0,0 for i=2,#p do local q,r=p[i-1],p[i] local d=sqrt((q.x-r.x)^2+(q.y-r.y)^2) l=l+d for j=0,floor(d) do local f=d>0 and j/d or 0 local e=dist(t.c,q.x+(r.x-q.x)*f,q.y+(r.y-q.y)*f) s=s+e m=m+1 if e<=5 then nr=nr+1 end if e>w then w=e end end end
+  n=n+1 near=near+nr k=k+m pts=pts+#p L=L+l sum=sum+s if w>5 then off5=off5+1 end if os.getenv('EACH') then print('\nT',ti,string.format('%.2f\t%.0f\t%.0f',s/m,w,100*nr/m),t.n..string.format(' [%.0f of %.0f yd]',l,len)) end end end end
+print('\nTRACED',n,'no route',no,string.format('off the nearest traced path: mean %.2f yd (20 at most), more than 5 yd somewhere on %d, within 5 yd %.1f%% of the way | yd %.1f bends %.1f ms %.1f',sum/k,off5,100*near/k,L/n,pts/n,tm/n)) print('FAILS 0')

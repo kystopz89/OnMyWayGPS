@@ -1,0 +1,3 @@
+OnMyWay GPS 1.0.0
+If you can see this file in Interface\AddOns\OnMyWayGPS, the copy worked.
+What changed in this version: CHANGELOG.md.

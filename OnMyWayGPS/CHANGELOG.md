@@ -1,0 +1,401 @@
+# Changelog
+
+Newest first. Short notes on what changed for players.
+
+## 1.0.0 (2026-12-23)
+First public release.
+- Uses far less memory as you travel. Floor plans of buildings and cities are kept much smaller, load a little at a time as you come near, and are put away again when you haven't needed them for a while.
+- Your hearth inn is only saved after a real hearth, not after other spells.
+- No new trips or stops while you're a ghost: the way back to your body stays, and your trip comes back when you're alive.
+- Removing a saved place always asks for a second click on that same place.
+- The compass goes back to "No trip" after a route you stopped and replaced within a few seconds.
+- The distance on a Search result's page has its unit, and follows yards or meters.
+- A named level you pick on the map, such as a bridge, keeps its name when you add it as a stop or bring it back with Undo.
+- Reset Window Positions also covers the compass, the docked pane, and the report and welcome windows.
+- The settings are saved under the add-on's new name. Yours are taken over.
+- The test commands /omw questclick and /omw dungeons are gone.
+- Without the Questie addon, Search grays out the kinds that need it and says what to install.
+- Slider knobs in Options no longer sit past the end of their bar, and each bar ends level with its knob.
+- Two more Known Limits: people and quest search needs Questie, and the add-on is made for the English game client.
+- Auto order is quicker with a very long list of stops.
+- /omw report also shows faults in the floor tracker. Leaving the continent while recording a gate no longer gives an error.
+
+## 0.16.0 (2026-12-20)
+- The welcome window has a new layout: a solid background, the window choice up top, Known Limits in their own box, and notes on road preference and the round map buttons.
+- The Trip window's Order button works with no stops too, your choice is remembered, and Auto is the default.
+- Blizzard theme: titles, header buttons, Options' page list and the Search window now use the game's own look, in gold.
+- The K logo is on the welcome window too.
+- Shorter wording in How to Use and on the welcome window, which has a heading over its topics. The K logo moved to the bottom right of Options.
+- A trip is no longer brought back when you log in. It still stays through /reload and loading screens.
+- The on-screen Trip window stays under the world map and the docked pane.
+- Known Limits are listed in How to Use and on the welcome window.
+- The welcome window asks Floating or Docked for the map's windows, with a picture of each.
+- A small KStopz K in the bottom left of the Options window.
+- Dock to Map: a new round button on the world map joins Search and Trip into one OnMyWay GPS pane beside the map, the full height of its window. One X closes it; right-click the button for Auto, Left or Right; drag its edges and divider to resize. A windowed map stops before the pane leaves the screen, and a full-screen map shrinks to make room. It looks like the map window, or your theme (Options > Theme), always solid. While docked, the Search and Trip buttons and keys don't close the windows.
+- Collision Routes: about 90,000 yards of roads, trails and bridges added, traced by hand in 16 zones: Stranglethorn Vale, Arathi Highlands, Silithus, Ashenvale, Western Plaguelands, Redridge Mountains, Riverglades, Hillsbrad Foothills, Mulgore, Azshara, Un'Goro Crater, Loch Modan, The Hinterlands, Shen'dralas, Wetlands and Burning Steppes. How closely routes keep to them follows Prefer Roads.
+- Search Options box at the top of the Options window.
+- Slider tracks no longer run past the knob at the ends.
+- New installs use the Shade theme.
+- Distances show as 1.3k yd instead of km, and Options > General can switch to meters.
+- Map learning is removed. It only helped with Collision Routes off.
+- The Commands list is shorter and grouped, and a mistyped command says so.
+- New installs start with a different setup (floating Trip window, class color and more). Your settings don't change.
+- The ride marker is fainter by default (75% transparency). Your own setting is kept.
+- New Blizzard theme that looks like the game's own windows, and Your Own accent color with three sliders (Options > Theme).
+- Headings in Options and the welcome window now follow the accent color.
+- Collision Routes are no longer a test option. They are on by default and recommended; your choice is kept if you switched them off.
+- How to Use and the welcome window are up to date.
+- New Ride Markers page in Options: show or hide the zeppelin, boat and tram drawn on the maps, and set its color and transparency.
+- Chat Messages is now All, Important (only problems) or None, in Options > General and on the minimap button's menu. On became All, off became None.
+- Staying on a zeppelin or boat past your stop, or getting on another one, works the trip out again: the ride you're on, the way back, then the walk. So does landing on another continent than your next stop. It used to say "Position unavailable here" and wait.
+- Riding a boat back: its dock is no longer called "Route unavailable" while you stand on the deck.
+- Your level is kept over a /reload on a zeppelin platform or partway up a stair. The top of Undercity's tower could be taken for its bottom, and Recalculate didn't help.
+- A level that was only a guess is ruled out when you walk where it has a wall.
+- Boats too: standing on a docked boat now says "On board" and shows the boat on both maps before it leaves. It used to say "At the dock" until the boat moved. Walking on water where it docks (Water Walking, its elixir, Levitate) doesn't count as on board.
+- The zeppelin shows on both maps as soon as you stand on it, before it leaves. The walk back to the platform and its round point are no longer drawn then.
+- A zeppelin's line runs through the middle of the ship, not about 8 yards beside it, and starts at its nose with a small dot. The ship is drawn fainter.
+- Riding a zeppelin or boat, both maps show it from above where its line starts: as big as the real one at any zoom, turned the way it goes, and under your own arrow. The Deeprun Tram's train shows on the minimap, with its track. Not for flight master flights.
+- A quest icon double-clicked on the minimap leads to that quest's own giver or turn-in, as on the world map. It used to ask for a level even when theirs was known.
+- Boat and zeppelin lines follow the curves they really take, as flight lines do. They used to be straight pieces, up to about 30 yards off in the turns.
+- Talking to someone saves their level only when the add-on is sure of yours. It could save the wrong one after a tower climb (Thatog in Orgrimmar, who is on the top floor).
+- Options > General has a new switch, Show the Recalculating Symbol on the Minimap (on by default).
+- Keybindings have their own page in Options, showing the keys set now. The buttons on the General and Commands pages moved there.
+- Search leads to the way into Undercity's Magic Quarter, Rogues' Quarter, War Quarter and The Apothecarium. Their points used to be over the canal.
+- Walking off a ledge onto a ramp or floor a few yards down is noticed too, such as at the top of Orgrimmar's flight master tower. Such short drops used to be ignored, and the line kept a lap too many.
+- The add-on no longer takes the ground buried under a city for the level you're on. The line used to run straight through the city from there.
+- A stop for a named place ends with 15 yards or less left to walk. It used to be 40 yards in a straight line, which could be across a canal.
+- Where no way is found for all or part of a walk, the Trip window now says "No Known Route".
+- The recalculating arrows on the minimap have a thinner line.
+- When the level list opens because a person's level isn't known, it says so.
+- Your trip, or the stops you had planned, comes back after a /reload. Kept per character.
+- Double-clicks work all over Orgrimmar and Stormwind with OpenMap. The parts past the edge of the zone's map (over a third of Orgrimmar) used to do nothing.
+- Double-clicking the map or minimap in a busy city no longer freezes the game for a second or two.
+- A stop for a person upstairs no longer ends while you're still on the stairs: at most 12 yards of the line may be left to walk.
+- On a stair with a room under it the add-on follows the line's height, so it knows far more often that you went upstairs.
+- Jumping off a zeppelin or flight master tower: the add-on knows a jump from a step off the edge, and lands you on the right lap far more often.
+- Level lists leave out roofs and other spots nobody can stand on, and a stop is no longer put on one.
+- Places below another zone, such as Undercity's quarters, always say "underground" with how far down. It used to be "(top)" on some clicks.
+- When there is no full way to a spot, the line goes to the nearest place you can walk to and only the rest is dotted.
+- Collision Routes: some stairs missing from the map are back, such as the one to the upper floor of a building in Orgrimmar's Valley of Strength. Needs a game restart (new map files).
+- Zeppelin and boat times drift less after rides taken from both ends.
+- A double-click on the map or minimap that can't do anything says why in chat: no way to walk there, or what is in front of the map. /omw probe map shows the last one again.
+- The turning "recalculating" arrows also circle your own marker on the minimap and the world map, and all of them now take your theme color exactly.
+- Collision Routes: on stairs, ramps and narrow ways the line keeps to the middle, away from walls and drops, instead of hugging one side.
+- Collision Routes: a traced circle, such as the one round a statue, is followed round more closely instead of being cut across. Needs a game restart (new map files).
+- Your height is followed step by step everywhere, not only on the zeppelin towers: inns, houses, ramps and city levels, up and down. The add-on now knows far more often that you went upstairs. It needs Collision Routes; /omw stairs off goes back to the older way.
+- While a new line is on its way, turning arrows show in the compass, and the Trip window's status line shows them with "Recalculating...": from the moment you count as off the line until the new line is drawn. Then it says "Route ready" again.
+- Outdoors you count as off the line at 12 yards (was 15).
+- Leaving the line gets you a new one after 3 to 4 seconds, every time. The wait used to grow to almost half a minute when you kept leaving it.
+- Collision Routes: slow searches are rarer (4 of 640 test routes took over a fifth of a second, 20 before).
+- With Prefer Roads on, the line keeps closer to bends and circles in a road, such as the one round the statue in the Ruins of Lordaeron.
+- After a jump or fall from anywhere the route is worked out again from where you land, and never while you're in the air.
+- A route set, changed or worked out again during a flight starts with that flight and goes on from where it lands, on any flight. If the add-on doesn't know where it lands, it waits for the landing.
+- A flight taken by hand becomes the first step of the trip. After a /reload in the air the add-on still knows which flight you're on.
+- Level lists leave out the landings of a staircase beside the spot, and floors below the ground say "underground" with how far down.
+- Double-clicking the map over a place that lies under the ground offers that place, wherever it is.
+- Clear Route in both Trip windows asks first: click it again within 4 seconds to clear.
+- The arrow no longer stops working when a trip starts right beside a flight master.
+- The add-on learns the real path of every flight you take from start to end, and draws that flight's line the way you flew from then on. /omw travel paths lists them, /omw travel paths clear forgets them.
+- Flights are timed also when they weren't picked on the flight map.
+- How to Use and the welcome window list everything Search finds.
+- Flight lines on the world map and the minimap curve the way the flight really goes, within about 5 yards. They used to cut the bends by up to 80 yards.
+- The dashes of flight, boat, zeppelin and tram lines are even at every zoom and lie still while you ride.
+- Collision Routes: ground too steep to walk is no longer part of a route, on both continents. Routes go round cliffs to the real way in (Northwatch Hold: by the road and the ramp).
+- Collision Routes: a hilltop or ledge with no walkable way up gets a route to its easiest climb, with only the climb dotted.
+- Collision Routes: tilted buildings and tunnels stand where the game has them, and tunnel openings are open: the ways from Dun Morogh to Loch Modan and from Ashenvale to Stonetalon.
+- The Collision Routes map files are about a third smaller.
+- A person whose height is known no longer shows "Level not known", also when a quest of the same name leads to them (Apothecary Zamah).
+- The small Search button in the Trip windows closes the Search window when it is open (it opens it when closed, as before).
+- A done stop in the Trip window has a small button (circling arrow, where the X is on other stops) that makes it the current stop again, for a stop wrongly marked done. Its tooltip says so.
+- With Swimming on, Collision Routes takes the bridge over the canals of Undercity and Stormwind. It swims one only when that saves at least 60 yards and 30% of the walk, or when there is no dry way.
+- The Trip window fits one more stop in the same height (the hint line sits lower and the spare padding is gone).
+- How to Use and the welcome window are short bullet points now, with a line about the Search and Trip window keys.
+- Walking down a zeppelin tower's stairs, the add-on now follows your height step by step, so a route made halfway down starts where you are and not at the bottom. Jumps and falls off the tower are worked out from the time in the air. /omw stairs off turns it off; /omw fall shows your last fall.
+- On a docked zeppelin "On board" stays on wherever you walk on the deck. It used to go off about 12 yards from the platform's edge.
+- The corpse run goes to the floor you died on instead of asking for the level. The "where you died" spot, used when the game can't show your body, works again.
+- A level with no known way to it (the cliff top over Orgrimmar's Cleft of Shadow) isn't offered when another level there can be reached, and the Trip window never says "Route ready" when part of the way isn't known.
+- The Ruins of Lordaeron's courtyard paths and stairs count as road, from a hand tracing.
+- The welcome window's test commands (reset, firstrun, undo) are gone; /omw welcome still opens it.
+- Boat and zeppelin times are right for every ship. The loop length in the data was up to 4% too long (Orgrimmar to Undercity 370 seconds, really 356), so predictions slipped by minutes after an hour. The loop is now also timed from two rides that started at opposite ends.
+- A quest icon double-clicked on the map leads to that quest's own giver or turn-in (from Questie's data), never to whoever stands nearest. Thatog (Meal Appeal, Orgrimmar) used to end at a vendor on the floor below him.
+- Where floors are stacked, someone else's height no longer decides which floor a stop is on: Ataeric's book went to the ground because someone stands right above it. The add-on asks for the level instead.
+- Double-clicking an icon whose level isn't known opens the "Which Level?" list first. The double-click list and the Trip window's level row now always list the same levels, only ones with somewhere to stand. Water under a bridge is listed when Swimming is on.
+- The Trip window's level row is one line high: Pick Level, Above, Below, Found.
+- Spots picked on the map are named after their area and zone ("Map point, Razor Hill, Durotar", "Valley of Strength, Orgrimmar") instead of only the map you clicked, in the popup and in the stop. Inside a building the floor's own name comes first. The names come from the game, in your client's language.
+- A spot just outside a building, a tomb or a cave (within about 3 yards of its edge, such as Ataeric's book at the edge of his tomb) now shows "Level not known" with Pick Level listing the levels around it, instead of picking one floor and never ending.
+- Orgrimmar's Valley of Strength bridge: a double-click on it offers "Valley of Strength (bridge)" and "Valley of Strength (under the bridge)", and each pick ends at its own height (the bridge pick no longer leads under it and back up). Its ramps show as "(ramp, N yd up)". A double-click on the gate bridge, which has only water under it, is always the bridge.
+- Arriving at people works on city streets. A stop for someone ends within 8 yards of them when the line between you has no lift, portal or change of level and climbs or drops no more than 2.5 yards. Orgrimmar's streets also count as the ground now: a stop for Great Father Winter, and about 130 other people standing on Orgrimmar's streets, never ended when you came from the ground (the gate, the open valley).
+- Double-clicking a quest's icon on the map (a "!" or "?") makes a stop for its giver or turn-in, keeping the quest, so talking to them or targeting them ends it. A minimap icon whose tooltip names someone standing there does the same.
+- New command `/omw why`: one line on the stop you are heading to (someone or a spot, how far, how its level was chosen, and what still keeps it from ending).
+- Waiting for a ride now holds only near the boarding spot. Zeppelins: "On the platform" shows on the boarding strip (the platform within about 12 yards of where the zeppelin docks, not the whole tower top) and starts there; a few steps off the strip it ends and a line leads back from where you stand, still up on the platform (at the Undercity tower, where the game data's platform is smaller than the real one, the line used to start at the foot of the tower). Walking back onto the strip says "On the platform" again, so "On board" works after that too. Boats: "At the dock" ends 20 yards from the boat's spot (was 45). Flight masters: the wait ends 15 yards from him (was 30).
+- New welcome window on the first launch after a fresh install: what the add-on does and its main features, with a button that opens How to Use. On that first launch only, the Trip window (docked to the compass) and the compass graphic are turned on. Existing settings are never changed. Reopen it with the Welcome Window button on the How to Use page or /omw welcome.
+- The Options window always opens on its first page (General), not the page you last used.
+- "Tour All My Quests" is gone from the quest menu (Route to This Quest and Add to Trip stay). `/omw tour` still works.
+- The How to Use page is rewritten for new users, in sections: getting started, the Trip window and its buttons, quests, floors and Pick Level, Travel Types, zeppelins and ships, roads and Collision Routes, My Places and markers, and the minimap button.
+- A stop whose level isn't known, at a spot where floors are stacked (a book from another add-on, a quest object, a map icon), now says so in grey under the compass: "Level not known". The Trip window's level strip says "Level Not Known" and has a new Pick Level button that opens the same "Which Level?" list as a map click; the level picked is kept on the stop and the route goes there.
+- At a flight master, the trip now waits by him ("Talk to the flight master") until you take off. Walking more than 30 yards away draws the walk back to him. Before, the flight became your leg as soon as you got near, and walking off showed the flight line instead of the way back.
+- A stop for a person (a quest giver, a turn-in, someone you searched for) now counts as reached within 8 yards of them on your level, or when you talk to them or target them within 40 yards, by their id or their name. Opening a quest dialog alone no longer ends a stop.
+- Someone met away from the spot in the game data (more than 15 yards off) is remembered there, so the next route to them ends where they really stand.
+- Off the line, a new line comes after 2.5 seconds (was 3), and climbing back the way you came is noticed after 2.5 seconds (was 5). A new line now always runs from where you are to the stop, instead of joining the old line further on.
+- Waiting at a zeppelin tower, "On the platform" ends a few steps after you leave the platform on any side but the ship's (down the ramp, for example), and a line leads back up. It used to last 15 to 20 yards down the ramp.
+- "On board" shows as soon as you step from the platform onto the docked zeppelin, anywhere along its side, not only in the middle of the ship.
+- A trip started while riding a boat or zeppelin, or while standing on a docked zeppelin, now starts with that ride and plans the rest from where it lands. It used to plan a walk from wherever the ship was.
+- Ship times are now predicted from each stop's own times once you have seen them (when it left that stop, or reached it), using the loop length learned from your rides. A loop shorter than the game data says no longer throws the learned times away after a few loops. Times that still lean on the game data show a "~".
+- A trip started on a zeppelin's platform keeps "Zeppelin here now" and "Leaving now" anywhere on the platform, not only near the boarding spot.
+- The line's two looks now follow one rule: solid is where you can walk from your place on the line, dotted is the part after a lift or a portal. Stairs, ramps and tower spirals stay solid, so the line no longer flickers between the two as you walk up and down slopes, step off the line, or as the floor guess changes. Both maps always agree.
+- My Places markers always show on both maps, whatever floor you are on. (Before, a place saved upstairs hid while you were downstairs nearby.)
+- Alt-click on a quest in the quest tracker opens the small quest menu again, with the Questie tracker (12.21.0) and the game's own. `/omw questclick` then Alt-click lists what is under the mouse, in case a tracker changes again.
+- The Trip window title no longer says "auto order" or "manual order" (the Order button shows it). A small magnifier button in its title bar opens the Search window.
+- Closing the Trip window also closes the Travel Types menu opened from it.
+- With Collision Routes (Test) on, routes now cross the Silverpine bridge south of the Sepulcher (near 49.7, 29.6) instead of going round through the stream. Its north end sits a little above the bank and was not joined up. Other marked bridges with the same small step at an end are joined too.
+- Waiting at a zeppelin tower, walking back down the ramp (or falling off the edge) now ends the wait: "On the platform" goes and a new line leads back up. It used to stay "On the platform" all the way down, and walking down the ramp could even say "On board".
+- A trip started while standing on a zeppelin's platform now says "On board" when you step onto the docked zeppelin, and the compass names the tower you board at. Walking down its ramp works the trip out again with the walk back up.
+- Once a boat's or zeppelin's times are learned from your rides, its row in the Trip window shows its time without the "~", the ride's own length is learned too, and the trip planner uses the real wait for the one you'd catch (it used to count an average wait).
+- The zeppelin docked in front of you keeps its times until it leaves: past its learned leaving time the compass says "Leaving now" for up to 30 seconds instead of jumping to the next zeppelin's times. When it leaves late with you on board, the learned time moves to match.
+- With Collision Routes (Test) on, a route that starts or ends on the ground now starts at ground level. At the foot of Orgrimmar's zeppelin tower the line used to start at the top of the tower (a straight line on the ramp, or a line down the ramp behind you), and on the Brill inn's ground floor it went up the stairs and down again.
+- Walking up Orgrimmar's zeppelin tower from the street, the distance left goes down as you climb and the floor follows you up the ramp. It used to stay at the ramp's foot until the line was worked out again at the top.
+- Orgrimmar's streets no longer show the line in the "other level" color while you walk them, also when you step a few yards off the line.
+- If the distance left keeps rising for about 5 seconds while you walk along the line, the route is worked out again from where you are.
+- My Places markers now show on the maps near a place saved with a level (both Brill inn places were hidden). A place saved upstairs still hides while you're downstairs near it.
+- With Collision Routes (Test) on, routes now follow the trails checked by hand on the map in Stonetalon Mountains, Thousand Needles, Desolace, Tanaris, Winterspring (Everlook's paths included), Badlands, Searing Gorge and Deadwind Pass, so the line keeps to the trail instead of cutting across open ground.
+- Bridges and stairs marked on those trails count as road on the bridge or stair itself, never on the ground under it, so a route doesn't follow a canyon floor below a rope bridge.
+- Some bare patches painted like a road in Desolace, Winterspring and Deadwind Pass no longer count as road.
+- Winterspring's and Desolace's earlier traced roads were corrected where they were wrong.
+
+Also since 0.15.0:
+- At a zeppelin tower the compass says "On the platform" instead of yards, and "On board" once you step onto the docked zeppelin. At a boat stop it says "At the dock".
+- Boat and zeppelin times are learned from your own rides: after one ride, the compass shows when the next one reaches your stop and leaves it ("Zeppelin here in 1:10, leaves in 2:10"), and the trip's time uses the real wait. Two rides some loops apart time the loop itself. `/omw ships` lists what is known for your realm.
+- Prefer Roads "Normal" is now "None": routes take the shortest way and don't seek out roads. Strong and Roads Whenever Possible are as before.
+- Jumping or falling off a zeppelin near its stop: the walk now starts on the ground where you land ("Off the zeppelin near its stop: the walk starts here."), not back up on the platform.
+- The "other level" line color compares heights where they're known (Collision Routes lines): a line at your own height no longer shows it, e.g. in Orgrimmar's covered streets.
+- A long loading screen on a zeppelin or boat no longer loses the ship: afterwards the deck is looked for along the rest of its path. Before, the trip could be worked out again from mid-air, starting at ground level at the tower or asking for Swimming.
+- If you get off a ship before its stop, the trip is worked out again only once you've landed, from where you are. Nothing is worked out again while a ship carries you.
+- "On board" comes sooner, about 1.5 seconds after the ship starts moving.
+- Walking toward the exit as a zeppelin comes in no longer ends the ride before it stops.
+- The grey line under a boat's or zeppelin's name follows the ride: "On board: get off at Undercity", "Docking: get off when it stops".
+- `/omw ride` after a ride says how it ended and how long its loading screens took.
+- Search finds dungeon and raid entrances, and Route goes to the spot right outside the door. The original dungeons and raids all have their doors, and each wing has its own (Scarlet Monastery's four, Dire Maul, Maraudon, Gnomeregan's and Uldaman's back doors, Stratholme's service entrance). The route goes to the door nearest you. Type a name, or "dungeon" or "raid", or pick Dungeons and Raids on the Search start page. It has its own Filters box too.
+- The game has no entrance spots for the dungeons and raids new to WoW: Forever, so OnMyWay GPS learns them. The first time you walk into one through its door, the spot is saved, and Search finds it from then on. Summons, teleports, the Hearthstone and dungeon finder trips aren't learned. `/omw entrances` lists what it has learned, and `/omw entrances forget <name>` removes one.
+- Until one is learned, a quest database add-on's entrance list is used if you have one installed. Without one, about ten of the new instances get an approximate spot in the middle of the area of the same name (Demon Fall Canyon, Shadow Hold, Krol'dok Stronghold...), marked "approximate".
+- `/omw place add <name>` saves the spot you're standing on as a place of your own. Search finds it by name, and Route goes there. Add it again to move it. `/omw place list` lists them and `/omw place remove <name>` removes one.
+- The distance left no longer jumps up and down on a zeppelin tower's spiral ramp (Orgrimmar's most of all). On a ramp that goes round and round, your place on the line goes by how far round you've gone, and the floor it thinks you're on keeps to your lap. Undercity's tower also no longer loses track on the stair across its middle.
+- A small rise of the distance left (under 10 yards) shows only once it has lasted 2 seconds.
+- The on-screen Trip window has a small Prefer Roads button left of the Hide In Combat one. Three bars show how strongly routes keep to roads (one Normal, two Strong, three Roads Whenever Possible); a click switches to the next, and the tooltip names the current one.
+- With Collision Routes (Test) on, sand patches and bare ground painted like a road (all over Durotar, and in a few other zones) no longer count as road, so routes stop hopping between them.
+- A zeppelin or boat ride starts only once you're on board and it moves you along its path. Until then the walk to the tower or dock stays, and at the platform the compass says to wait there and get on.
+- On board, the line starts at the deck and stays put while you walk around on it. Jumping or falling off, swimming, or walking off it works out the trip again from where you are; leaving at the stop moves straight on to the walk.
+- The trip moves on about 2 seconds after the ship stops at its dock (it used to wait about 5 seconds), or as soon as you head for the exit there. If something goes wrong, the expected arrival time is the backup.
+- `/omw ride` shows where it thinks the deck is and what counts as getting off.
+- Double-clicking another add-on's icon on the world map now offers a route there even when the first click opens that add-on's own menu (books, for example). It works with any add-on's map icons and needs none of them.
+- Collision Routes (Test) are now on by default, and this version switches them on once for everyone. You can turn them off in Options > General or with `/omw grid off`; your choice is kept.
+- The route line now lies still on the ground, on the world map and the minimap. The piece next to you used to swing along with you all the way to the next corner. When you're beside the line, a short piece joins you to it.
+- The minimap shows the line ahead of you while you ride a zeppelin or boat or fly, in the same style as the world map.
+- On a zeppelin or boat, "Arrives in" shows about 2 seconds sooner after it starts moving.
+- With Collision Routes (Test) on, routes follow three dirt paths in Durotar: Orgrimmar's gate to the zeppelin tower, the main road to Sen'jin Village, and the short path into the rocks southeast of the tower.
+- With Collision Routes (Test) on, the line keeps near the middle of the road instead of running along its edge, and no longer cuts across small patches of grass between roads.
+- The add-on's folders are now called OnMyWayGPS and OnMyWayGPS_Grid. Delete the old OpenMapNavKit and OpenMapNavKit_Grid folders. To keep your settings, copy SavedVariables\OpenMapNavKit.lua to OnMyWayGPS.lua with the game closed, before you start it with the new folders.
+- The distance left no longer jumps on stairs, ramps, lifts and switchbacks: your place on the line only moves with you.
+- Leaving the line is handled in steps: a little does nothing, more than that for a few seconds works out the way back to the line's next door, stairs or lift, and far off the whole way. The old line stays until the new one is ready, and turning round and walking back along the line needs no new one.
+- With Collision Routes (Test) on, a trip up or down stairs inside a building ends where it should (it could stay open beside Innkeeper Renee).
+- After a zeppelin lands, the route starts on the tower's platform and goes down the stairs (Undercity, Orgrimmar and Grom'gol). It used to start at the foot of the tower.
+- On a zeppelin or boat, the compass keeps its icon and "Arrives in" until it docks. It used to switch to the walk 150 yards out.
+- The Trip window's total time now counts down while you ride a zeppelin or boat.
+- While you ride or fly, the world map only draws the way ahead of you, not a second line back to where you boarded.
+- With Collision Routes (Test) on, a route down a building's stairs no longer skips them from the first step (Gallows' End Tavern, upstairs to Innkeeper Renee).
+- New test option (on by default, see above): Options > General > Collision Routes (Test), or `/omw grid on`. Walking routes then use a finer map made from the game's own walls, buildings, props and water: they go round walls, keep much closer to roads, use the elevators, and don't offer spots nobody can get to. With it off, every route is the same as before.
+- The finer map is its own entry in the AddOns list, "OnMyWay GPS: Collision Routes (Test)", and is only loaded while the option is on (about 45 to 65 MB of memory).
+- The route to a zeppelin now goes up the tower's stairs to the platform, and you only arrive up there. It used to end at the foot of the tower, and the line went away.
+- Floors inside a building now say which building and which floor they are: "Gallows' End Tavern (Ground Floor)", "(Upstairs)" or "(Basement)". The tavern's ground floor used to be called "Ground Level, Tirisfal Glades". A building the game has no name for just says "Ground Floor", "Upstairs" or "Basement".
+- Zeppelin and boat lines follow the real path more closely (within 5 yards; the Menethil to Theramore boat was 141 yards off at one end).
+- The part of a zeppelin or boat trip where the ship jumps (between continents, and Grom'gol to Undercity) is drawn fainter than the part it really travels.
+- On board a zeppelin or boat, the time left is right close to a dock too. It could be more than a minute off there.
+- The add-on is now called OnMyWay GPS everywhere you see it: the AddOns list, windows, chat, Key Bindings and Options. Your settings are kept.
+- It no longer sits under OpenMap in the AddOns list.
+- On the game's own world map (OpenMap off), the route line and learned spots are drawn above the explored-map art instead of hidden under it.
+- The minimap route line stays inside the round border, and the minimap button sits on the ring instead of floating outside it.
+- The total time in the Trip window's title is now in the accent color.
+- Fixed an error when a point picked on the map or minimap was over a building's floors and no floor was chosen (Gallows' End Tavern). The stop and its route now work.
+- A route down the stairs no longer skips them when its ground floor part runs right under where you stand. Upstairs in the Brill inn, a route to Innkeeper Renee used to jump to the downstairs part as soon as you walked along the upper floor.
+- A zeppelin or boat to the other continent is now drawn across the sea on the Azeroth map (dashed, unless you picked another line style). Only its two ends showed before.
+- Legs after the one you're on stay solid on the map and minimap. They used to turn dotted while you stood on an upper floor. A part with no known way is still dotted.
+- Close calls between a flight and walking (or swimming) now go to the flight: it is used when it is at most 20% or 1 minute slower, whichever is more. Before, walking won unless the flight saved 30 seconds. Options > Travel Types > Flights Win Close Calls Within sets how close counts (Off, 10%, 20%, 35%).
+- A stop that came out close has an "Alt: Walk ~4 min" button on its row in the Trip window. Click it to walk there instead ("Alt: Fly ~3 min" then switches back). Chat says which one is in use.
+- Your floor isn't followed while you're on a flight, and it's worked out again when you land. Flying down into Undercity used to leave NavKit thinking you were on the level under the flight master, so a route from there looped round the lower ring first.
+- The floor NavKit remembers when you talk to someone (or loot a quest object) now belongs to that person or object, not to the spot. Talking to Innkeeper Renee downstairs no longer sends a stop for Marion Call, standing right above her, to the ground floor. A person's own known height always comes first. Floors remembered by spot in earlier versions are no longer used (talk to people again to remember them). Nothing is remembered while your floor is still unknown.
+- Talking to someone near a stop that is unsure of its level only finishes it when it's the same person (or object) the stop is for.
+- An unknown floor (after a login, a teleport or the Hearthstone) no longer holds up arriving at a stop, and it settles after 60 yards walked (it used to need 60 yards in a straight line, so inside the Brill inn it never did).
+- When no walking way is found for part of a walk (walls, cliffs, a pocket of ground the map closes in), that part is drawn dotted, the arrow says so, and chat says it once. It used to look like a normal piece of route.
+- With Swimming off, a stop you can only reach by swimming (an island like Fenris Isle) shows Route unavailable with "Turn on Swimming in Travel types", like a stop across the sea with ships off. It used to swim there anyway.
+- Trip window: the C is drawn smoothly (it had jagged edges).
+- Double-clicking where a window or panel covers the map (OpenMap's options, for one) no longer sets a point or opens a popup.
+- The search window closes when the world map closes, so it isn't there the next time you open the map.
+- Search: the start page and the trainer lists are two columns of buttons in alphabetical order that fit without scrolling; the filters are buttons you switch on and off, also alphabetical; long result lists have a scroll bar with arrows; Nearest / By Name shows once you have results (Nearest unless you change it) and now also orders a kind's list. The window is a little wider.
+- Trainers of the other faction are left out of Search. Options > General > Show Other Faction Trainers in Search lists them again.
+- New key: Show or Hide the Trip Window (Key Bindings > OpenMap NavKit; no default).
+- The search window's key now closes the window too, also while you're typing in its box.
+- The Set As Hearth Inn button is gone (it couldn't change your real hearth), and an inn saved with it is forgotten. NavKit learns your inn when you bind or hearth.
+- Travel Types: the option tooltips draw over the menu instead of under its check boxes.
+- The "Removed: ... Undo" bar stays for 5 seconds.
+- Trip window: the C is smaller and centered, matching the X.
+- Options > Commands: the small K button is now a "Keybindings" button.
+- Your floor is followed all the time, with or without a trip and while the world map is open. Before, coming back to the game after walking with the map open counted as a teleport and NavKit guessed you were upstairs (the Brill inn: Rupert Boch's route turned into a straight line on the top floor). A real teleport or login onto a ground floor now guesses the ground floor.
+- A stop for a person takes that person's own height: Marion Call (upstairs in the Brill inn) stands right over Innkeeper Renee, and the stop took Renee's height, so it ended downstairs with no stairs. Where two people stand a floor apart and the stop doesn't say who, the level shows as unsure.
+- No more "Which Floor Are You On?" question: after a login or a teleport the floor settles on your first step onto stairs or anywhere only one floor has.
+- No more "off route": the time left always shows.
+- `/omw floor` says whether building floors are on in routes, and no longer guesses your floor again itself.
+- Walks are weighed by their time: a swim counts at swimming speed. When a walk and a travel plan come out close, the travel plan is tried and its walks measured too, and the faster one is kept (Undercity to Fenris Isle: the flight by the Sepulcher).
+- The map line: a route from a building's upper floor or a city's halls (Undercity) out onto the open ground draws the open-ground part as another level, and the other way round.
+- Flights: before you take off, the compass points at the flight master ("Talk to the flight master") instead of showing the flight; the flight display starts when you're in the air. A landing whose flight master isn't found at once is looked for again, then the flight you picked counts. `/omw travel times` lists the flights NavKit has timed and what came of the last one.
+- Search's start page has Class Trainers and Profession Trainers (each opens a list by class or profession, with Pet, Portal and Demon Trainers), Weapon Masters, Riding Trainers, Guild Masters, and Food and Drink, Reagent, Ammunition and Poison Vendors. Typing "mage trainer" or "mining trainer" finds them too.
+- On a flight, boat or zeppelin with no trip, a slim line where the compass sits shows where you're going and the time left (the compass shows it instead if you keep it up with no trip). On a trip, the boat or zeppelin time on the compass now counts down.
+- Flight times no longer include a boarding allowance, a time learned for a whole flight counts when the plan passes other flight masters on the way, and the Trip total drops the "~" when every leg left is a learned flight.
+- Double-clicking OpenMap's own icons (flight masters and the like) shows Route Here / Add Stop instead of "Did You Mean".
+- NavKit has its own OpenMap NavKit section in the game's Key Bindings (a key you set before stays).
+- Trip window: the Hide In Combat C button looks like the X beside it; only the letter changes color.
+- Roads keep their whole line: a road at a slight angle was stored as dashes with gaps, so walking along it counted about the same as open ground and routes cut across between roads. The gaps now count as road (Deathknell to the Sepulcher on Roads Whenever Possible now follows the road round by Brill).
+- Walking into a building no longer puts you upstairs: a spot in a doorway with only the floor above it in the data (the Brill inn's door) is treated as a gap, and you stay on the ground floor until you step onto a floor that joins the ground.
+- A stop upstairs is no longer reached early on the stairs' landing: you're there only when less than 20 yards of path are left and the path no longer climbs or drops (floors 2.5 yards apart now count as different levels).
+- Someone standing on a ground-floor floor (Innkeeper Renee in Brill) is reached from the ground floor around them.
+- The floor you're on is saved when you log out or reload, and used again if you log back in on that spot. After a login elsewhere or a teleport where more than one floor is possible, the floor is "unknown" until you step onto stairs or anywhere only one floor has; the arrow and the Trip window ask "Which floor are you on?" with a button for each. `/omw floor` shows whether the floor is known and the game's own height reading (to check if this client gives one).
+- Climbing the Tirisfal zeppelin tower (Zapetta) no longer loses the ramp halfway up: walking on, you stay on the floor nearest your height even when its data is tagged with another map.
+- With Swimming off, a place you can't reach without swimming (Fenris Isle) gets the shortest swim instead of a long walk round the lake that swims anyway (Sepulcher to Fenris Isle: 1,164 yd instead of 2,632), so a flight can win again.
+- Auto order puts your stops in the quickest order counting flights and other travel (every order is tried for up to 7 stops), not by straight-line distance.
+- "Did You Mean" no longer offers Ground Level for ground that is walled in (a courtyard or yard you can only reach through the building or city): the building's or city's level is used instead.
+- A stop on one map (Tirisfal) now still shows on a neighbouring map the game switches to (Undercity).
+- Routes go over mountains much less: a shortcut over a cliff, rock or mine now counts its real length and climb, so it's used only where there is no walking way round (hops used in test routes roughly halved).
+- Buildings and ruins have walls at ground level too: a route to someone inside a building (Faerleia in Pyrewood, the Goldshire and Brill inns) goes in by a doorway instead of through a wall, and the ground under a low floor is no longer walked.
+- Long walls (the Greymane Wall, city and ruin walls) block the walking grid where they stand; gates and doors stay open.
+- Mailboxes, meeting stones, forges and anvils, and herb and ore nodes inside caves, mines and buildings now have known heights, so a stop there picks the right level.
+- Fixed: a walk from Undercity across a lake (the copper vein on Fenris Isle) showed only a straight line with "The only walking way found here goes through the sea". The water is now measured from where the walk comes out on the ground, and with Swimming on in Travel types a swim is always kept.
+- When the walk to one of your stops turns out much longer than the straight line (a lake or mountains in the way), the travel is planned again with the real length, so a flight is used if it is now faster. At most twice per stop.
+- Talk-only people (zeppelin and boat masters like Zapetta, and others with only something to say) now have their heights, so a route to Zapetta goes up the zeppelin tower's stairs.
+- "Did You Mean..." names stacked floors top, middle and bottom with how far down each is (Undercity used to show three "(lower)").
+- The minimap button stays on the edge of the OpenMap minimap when it is zoomed far out (and of the Blizzard minimap, round or square). Double-clicking the minimap works anywhere on the zoomed-out map.
+- The `/omw report` box has a Select All button; then press Ctrl+C (the game can't copy for you).
+- On the Options Commands page, a small K button beside Search Key opens the game's Key Bindings.
+- The How to Use page is shorter, with more space between lines. Scroll bars in Options and the report use the theme's arrow buttons.
+- The Travel types window has a Wait For Hearthstone button (Off, 2, 5, 10 min), the same setting as in Options.
+- Prefer Roads starts at Strong for new users (a choice you already made is kept).
+- A flight time NavKit learned from a real flight no longer shows a "~"; estimates still do.
+- Undercity (and any map under the ground): "Did You Mean..." offers the surface again, named for what it is. Where the open ground over a spot is outside the walls (the hills behind the Ruins of Lordaeron), it's "Open Ground, Tirisfal Glades (outside)", and the nearest part of the Ruins joined to the city by the lifts is offered first, as "Ruins of Lordaeron (surface, 41 yd away)"; picking it moves the stop there, so the route goes up the lift and back down, not out of the front gate and round the wall.
+- The search window has its own title bar ("Search" and the X), like the Trip window. Closing it clears what you typed and the results, so it opens on the home page again; your filters stay.
+- The `/omw report` box is read-only: you can select and copy, but typing or cutting does nothing.
+- New `/omw help` lists every `/omw` command, and Options has a new Commands page with the same list (including `/omw level` and `/omw found`). The How to Use page is now the last page. The search key is set in the game's Key Bindings under AddOns > OpenMap NavKit; the help says so.
+- The on-screen Trip window has a small "C" button left of its X for Hide In Combat: lit when on, grey when off, with the state in its tooltip (the same switch as Options > Windows).
+- Trip window: the stop pills sit closer to the window's left and right edges.
+- The right-click quest menu and the minimap button's menu have the slim title bar and follow the theme and opacity (the Windows page lists them as "Right-Click and Minimap Menus"). The "Did You Mean..." picker follows the theme too.
+- Options > Travel Types: "Wait For the Hearthstone If Under" says what it does: if the Hearthstone has less cooldown left than the number of minutes you pick (2, 5, 10; Off never waits), the route waits for it instead of walking or flying.
+- Times are marked as estimates with a "~" (on the compass, in the Trip window and in its title). Under a minute they count down in seconds ("~45s"), worked out again from the distance left and your speed, or from the learned flight time.
+- Fixed: a stop picked as "Ground level" on a city's own map under the ground (Undercity) was a spot on the hills above it, so the route went up the lifts and back down. On such a map the ground above isn't offered any more, and a stop saved that way goes to the city's level.
+- Search finds named places: subzones (Goldshire, Northshire Valley, mines, farms, camps) and places named inside buildings (Northshire Abbey, inns, halls), each with its zone. Found automatically from the game's own map data.
+- The route line is drawn with rounded bends on open ground instead of sharp corners (drawing only; distances and times are the same). Indoors and over bridges it is unchanged.
+- On a flight, a ship, a zeppelin or the tram, the compass no longer says "turn left/right" or "off route", and the walk isn't worked out again from the deck.
+- Quest objects (wanted posters, books, chests with quest items, things a quest asks you to use) now have their heights, like the people you talk to, so a route to one upstairs goes up the stairs (the farmhouse at Valgan's Field in Silverpine).
+- Upper floors the building data had dropped are found again where someone you talk to or a quest object stands on them (two-story houses, towers, ship decks, huts), with the stairs up to them. Automatic, from the same heights.
+- Level unsure: where floors are stacked and NavKit can't tell which one a stop is on, the Trip window shows Try Level Above, Try Level Below and Found (also `/omw level above`, `/omw level below`, `/omw found`). Such a stop isn't done when you reach its spot: it is when you talk to someone there, target or point at the one it's named after, or press Found. The first press of Found says what it does.
+- Time estimates: flights you take are timed and the real time is used from then on (the account remembers it); on a flight the compass says when you land; stretches in water count at swimming speed; away from the line, or moving without getting closer, the time says "off route" instead of counting down.
+- Walking routes cross bridges: over gorges and chasms (Thandol Span between the Wetlands and Arathi no longer sends you round by the coast), rope and stone bridges that the map's ground data didn't have (Thousand Needles, Stranglethorn, Duskwood, the Burning Steppes), and fallen trees and props that work as bridges. Found automatically from the game's own models.
+- Roads carry on over bridges where roads meet them at both ends, so routes that keep to roads take the bridge instead of going around (Lakeshire).
+- Stormwind's canals count as water for walking routes: routes keep out of them and cross on the bridges. (Elsewhere inside Stormwind the line is still drawn fairly straight.)
+- Ironforge's tram door and flight master are inside the mountain: the walk to them now goes in through the city gate instead of over the mountain top. Flight masters, docks and the tram doors now know their height from the game's own data, which picks the right level in any city.
+- Going through the Deeprun Tram's door moves the trip on to the ride, even if the game takes you through before you reach the door's exact spot (the same for boats and zeppelins).
+- Time estimates and travel choices: until NavKit has seen your mount's speed on a character, your riding skill gives a first guess (75: the slower mount, 150: the fast one). `/omw travel why` says which speed it used.
+- New command `/omw report`: opens a copy box with what a bug report needs (NavKit, OpenMap and game versions, your settings, where you are, the current trip, and recent problems NavKit logged). Press Ctrl+C to copy. It reads nothing from disk.
+- Hearthstone: with "Use Travel Items" on (Options > Travel Types), routes also use other items and toys that take you to your hearth inn when you have them (the compass names the one to use). With "Wait For Hearthstone" set to 2, 5 or 10 minutes, a Hearthstone that is nearly ready stays in the route, the trip time includes the wait, and the compass counts down.
+- The search window, the Travel Types menu and the new Report window have the same slim title bar as the Trip and Options windows.
+- Slim title bar: the Trip window and the Options window have a dark header strip with the title on the left and the close button on the right, like a damage-meter header. The Trip line ("Trip (4 stops, auto order) about 2 min") is the Trip title; the status line ("Route ready") moved into a footer strip at the bottom (point at it to read a long message). The strips follow the theme and sit inside the window border.
+- Fixed a Lua error when opening Options (right-click the minimap icon), and the Options tabs now really draw as rounded pills with a fill and edge.
+- Buttons have more depth (a lighter top half, a bright line under the top edge, a dark line above the bottom) and a thin light edge; every window gets a thin light outline unless its theme already has a line.
+- Button borders are more subtle. In the search result card, Add Stop, Route, Show on Map and Back are one size in a tidy two-by-two grid.
+- The Options window is taller with room at the bottom, and its General page buttons fit inside the window.
+- The window outline is subtle, close to the window background. Trip row buttons are smaller and fit inside the pill; the X is drawn centered.
+- Trip rows: the up, down and X buttons sit inside the pill, no longer on its edge.
+- Window buttons look like the Options tab pills (quiet dark fill, thin grey edge); the Trip window button row sits at the left, clear of the resize corner; the row buttons sit further inside the pill; the compass "turn left/right" text is higher still.
+- Buttons are now drawn from plain colored strips (rounded corners, an edge and a soft shadow) instead of the game's backdrop, so the rounded, shadowed look really shows on every button in every window (Travel Types, Order, Clear Route, the row arrows and X buttons, Options).
+- Trip window: stop rows are one compact fixed height (they no longer stretch with the window), with a map point's coordinates on the same line after the name.
+- Options > Windows: the radio rows (Off, At the Compass, On Its Own, and Down, Up, Left, Right) space themselves by the width of their words, so nothing overlaps, and "Opens:" lines up with its dots.
+- Options tabs are lightly rounded pills, the chosen one filled with the accent color.
+- The arrow tab in Options is now called Compass, and compass-related text says compass. Headers and labels in Options, menus and buttons use Title Case.
+- The compass: double-click it to open the search window; the Trip window's +/- button shows only when the Trip window is docked to the compass, and only that button toggles the window (clicking the compass itself no longer does). The button now sits under the compass strip (in the corner for the arrow), so it adds no height.
+- Options > Windows: the "Opens" direction choices are greyed out unless the Trip window is docked to the compass.
+- Trip window: "Drag a stop to reorder" is on the left and "x-x of x" on the right; the three buttons are one size and centered; "Best order" is now an Order button showing "Order: Auto" or "Order: Manual" (moving or dragging a stop switches to Manual; in Auto, new stops go where they fit).
+- Trip window: no maximum size, and the stop rows fill the window (no cap of ten rows, no blank space under them; the list scrolls only when it truly can't fit).
+- Every button in every window (text buttons and the small X, up, down and +/- squares) now has one look: slightly rounded and shadowed, in the theme's colors.
+- A Trip window that is kept on the screen with no trip stays up behind the world map when you open it, so a windowed map shows it.
+- The round map buttons stay in the map's corner when the world map is windowed (they hang from whichever corner they were placed nearest to).
+- Rerouting while you walk no longer gets stuck on "No walking way known to this stop" (seen in Undercity's Apothecarium on the way to Zinge). Three fixes: a straight line from one try no longer sticks after a later try finds the way; a leg with no way found is tried again after you walk 10 yards on; and a scrap of floor the map data cut off from the rest (a table top, a ledge, a high step) no longer traps the route: it starts from the floor right beside it.
+- While you walk past a gap in the floor data (down a stairway), your level stays the one nearest where you were, instead of jumping to the top level of a stack (Undercity's ring above the Apothecarium).
+- City routes keep out of canals: liquid inside cities and buildings (Undercity's slime canals, pools, fountains) is never swum or waded while there's a dry way, even with Swimming on in Travel types, and routes walk the middle of a canal walkway instead of its brink.
+- The search window remembers a separate spot on the map and on the main screen.
+- A key for the search window: set it in the game's Key Bindings under "OpenMap NavKit" (no default key). Options > General has a Key Bindings button.
+- Options > Windows: "Hide the Trip window in combat" (the arrow and compass stay up).
+- "Did you mean...": double-clicking the map or minimap where levels are stacked (Undercity under the hills, the Apothecarium under the Royal Quarter, a building's floors) lists the levels there to pick from.
+- Every stop in the Trip window shows its own leg's distance and time, not only the first, and they no longer run under the up/down buttons.
+- Right-clicking the arrow again while it says "Route stopped" brings the route back.
+- The arrow's +/- button for the docked Trip window follows the theme.
+- A smaller compass strip shrinks toward its bottom middle, so the gap to the distance under it stays the same.
+- The arrows in the Trip rows' up/down buttons are centered.
+- Less empty space above and below the stop list in the Trip windows.
+- Options > Windows: "Keep it on the screen with no trip" keeps the on-screen Trip window up even with no stops.
+- Time estimates: each stop in the Trip window shows about how long it takes, the title shows the whole trip, and the arrow shows the time to the next stop. Walking uses how fast you really move (mounted or not), else your riding speed, else running; flights, boats, the tram and teleports use their ride times.
+- Double-clicking the map over Undercity's quarters now really makes the stop down in the city (the floor data decides, since the zone map can't tell). The popup and the stop are named after Undercity.
+- Right-clicking the arrow stops the route as before, and the arrow now says "Route stopped" and how to start a new one for a few seconds.
+- The arrow and the compass strip follow the theme: the accent color on the distance, the marker and the strip's edge, and a tinted arrow on the non-Classic themes.
+- The compass strip is a little smaller, with a Compass size slider in Options > General.
+- The Trip window docked to the arrow sits beside the compass strip without overlapping it, and a small +/- button on the arrow shows or hides it.
+- Themes also restyle the X buttons and the up/down buttons on the Trip window's rows (flat, in the accent color).
+- Trip windows can be made shorter than their list; the stops then scroll.
+- Reordering stops in the on-screen Trip window no longer pops up the map's Trip window too.
+- Double-clicking the map (or the minimap) over Undercity's quarters makes the stop down in the city, not on the hills above. The Ruins of Lordaeron stay on the surface.
+- Search finds everyone, not only vendors and trainers: quest givers, city leaders (Lady Sylvanas), guards. They're under the new "Other people" filter.
+- Compass strip (Options > General): instead of the arrow, a strip with compass letters; the middle tick is where you face and the gold marker is the way to go.
+- Trip window while you play (Options > Windows): off, docked to the arrow (click the arrow to open or close it, opening down, up, left or right), or a window on its own. It has its own place and is 60% see-through by default; the map's Trip window keeps its own place.
+- Themes for all NavKit windows (Options > Theme, picked from tiles): Classic, Unbound, Ironforge, Shade, Dalaran Glass, Ledger. A theme changes the border, background, buttons and the Trip window's rows.
+- Accent colors (Options > Theme): Gilded, Class color, Frostfire, Felfire, Ember, Mithril, Arcane, Shadow. They tint titles, the current stop, flat buttons and edges.
+- NavKit's windows on the screen (without the map) sit under the game's own Options, Game Menu and dialogs.
+- The corner grip no longer changes a window's size on a plain click; the size follows the mouse while you drag.
+- Routes to people in Undercity's Apothecarium (Zinge) no longer show a straight line with "No walking way known": the check that refuses routes through the sea counted the lake above the city.
+- Escape closes the Search and Trip windows when they're open on their own (from the minimap button).
+- The world map's double-click hint now shows (it was drawn under the map).
+- Minimap button: click for quick options, right-click for Options.
+- /omw arrow says the arrow turns with your character, not the camera.
+- A route that starts with a flight no longer sits on "Calculating route..." until you land: the walking legs after the flight are worked out right away.
+- The Trip window no longer fills up with the same "Flight master" stop when you open the flight map or change the trip next to the flight master.
+- Routes no longer wade through Undercity's canals (or other pools and slime in buildings) when a bridge is close: floors under water now count as swimming. Needs the new floor data in this build.
+- Standing right above or below the end of a route (the room over Undercity's bank) no longer shows "0 yd": the route's progress follows your level.
+- Routes are worked out about five times faster (a long route into Undercity in about a second instead of several).
+- Right-clicking a quest in the world map's quest list: NavKit's menu now opens on the map beside the list, so its buttons no longer click through to the quests underneath.
+- The Trip window says "Drag a stop to reorder".
+- When you die, the route takes you back to your body as a ghost (no flights, boats or Hearthstone), then picks your trip up again once you're alive. Options > General > "Route to your body when you die" turns this off.
+- People you talk to are routed to the level they really stand on (heights from the cmangos classic-db), e.g. Brom Killian on Undercity's War Quarter ring and Lady Sylvanas in the Royal Quarter.
+- In places with floor data (Undercity, buildings), a recorded way in or out (/omw gate) no longer overrides the floors, which know the way to the door.
+- The Trip window says when no walking way is known to the stop, as the arrow does.
+- The minimap button's Search and Trip window open on their own, without the world map. Route or Add stop from that search brings up the Trip window.
+- A faint hint on the world map: double-click to route there or add a stop (Options > General turns it off). A one-time tip in chat, and a new Options page, How to use.
+- /omw arrow tells you where the arrow aims and which way you face, to check it against the line.
+- While you run back to your body, the Trip window says your trip is on hold, and the old route line is gone right away.
+- After a teleport or a release, the route line is worked out again from where you are at once, not after you start walking.
+- Routing to a quest whose person is down in Undercity (picked from the quest while you're in Tirisfal Glades) now goes down into the city instead of across the Ruins above.
+- Search window: after Route or Add stop it goes back to the main search page.
+- Walking into a house through its door keeps you on the ground floor instead of putting you upstairs.
+- Flight masters and other travel stops are placed on their own level (Undercity's bat handler is on the upper ring, not down by the canals). This fixes a stray piece of route line after landing.
+- /omw floor also prints your map, zone, position and whether you're indoors when there's no floor data where you stand.
+- The Options window always opens in the middle of the screen.
+- Double-click a spot on the minimap for Route here / Add stop. Double-clicking an icon on the minimap (a mailbox, a quest giver) works too and names the stop after it. Double-clicking a stop marker still removes it. Options > General > "Route from the minimap" turns this off. Each click on the minimap also pings your party, as the game does.
+
+## 0.15.0
+- Travel in routes: flight paths, boats, zeppelins, the Deeprun Tram, teleports and the Hearthstone when they're faster. Pick what routes may use in Travel types. /omw travel why explains the choice.
+- One Trip window for planning and traveling, with Undo, a status line, pill-style rows and drag to reorder.
+- Quest menu: right-click a quest in the world map's quest list, or Alt-click one in a quest tracker.
+- Minimap button.
+- Ways in and out of cities: a main entrance on a road is preferred over sewer pipes and back tunnels.
+- Quest areas pick the quest's own zone and the busy spot nearest you.
+- People in crypts and buildings are routed to their floor, and the floor where you talked to someone is remembered.
+- The current leg's line is drawn on top of later legs.
+
+## 0.14.0
+- Search results show each person's city or zone, are listed nearest first, and can be searched by place ("bank undercity").
+- Lifts: after a ride you're put on the right floor; walls stop routes cutting through the back of lifts.
+- Floors know their game map and place name, so Undercity's levels are picked without a hand-made list.
+- A route to someone on another level no longer ends while you're right above or below them.
+- Map-point routes are named and show coordinates; the line is grey and dashed while a route is worked out.

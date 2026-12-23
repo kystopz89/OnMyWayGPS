@@ -1,0 +1,17 @@
+# Road-texture patches crossed out by hand (not road), 2026-12-20: zone map id ; note ; corner x,y  corner x,y (box).
+# A road piece lying half or more in a box loses its road flag there (trail and bridge lines keep theirs).
+1430 ; not road (crossed out) 328 sq yd ; 21.13,54.14 22.49,55.94
+1430 ; not road (crossed out) 3252 sq yd ; 71.47,56.54 75.95,64.11
+1430 ; not road (crossed out) 1040 sq yd ; 19.53,66.87 21.77,69.75
+1443 ; not road (crossed out) 48 sq yd ; 70.17,3.34 70.57,4.07
+1443 ; not road (crossed out) 172 sq yd ; 70.39,3.74 71.37,4.54
+1443 ; not road (crossed out) 660 sq yd ; 71.46,3.74 72.57,5.07
+1452 ; not road (crossed out) 2996 sq yd ; 36.46,62.16 37.78,64.36
+1452 ; not road (crossed out) 4892 sq yd ; 32.09,64.86 34.06,67.86
+# Batch D (approved 2026-12-21): 'keep near trails only' boxes: inside, road farther than 6 yd (KEEP_NEAR) from a trails.txt line stops counting.
+1411 ; keep near trails only (Durotar main road) ; 45.21,15.33 52.96,39.73
+1411 ; keep near trails only (Durotar main road) ; 34.81,40.87 49.94,44.27
+1411 ; keep near trails only (Durotar main road) ; 50.88,43.42 54.67,67.53
+1426 ; keep near trails only (Dun Morogh pass road) ; 79.74,30.55 85.02,40.35
+1415 ; keep near trails only (Gilneas City) ; 40.142,37.230 41.875,39.616
+1454 ; keep near trails only (Orgrimmar streets, the author's tracing) ; 0.00,0.00 100.00,100.00
