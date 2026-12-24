@@ -26,7 +26,7 @@ OnMyWay GPS never moves your character. It only draws the way.
 
 ## Install
 
-1. Download the latest `OnMyWayGPS` zip from [CurseForge](https://www.curseforge.com/projects/1827482) or the [Releases page](https://github.com/kystopz89/OnMyWayGPS/releases). Don't use the green Code button: that is the source, not the add-on.
+1. Download the latest `OnMyWayGPS` zip from [CurseForge](https://www.curseforge.com/wow/addons/onmyway-gps) or the [Releases page](https://github.com/kystopz89/OnMyWayGPS/releases). Don't use the green Code button: that is the source, not the add-on.
 2. Delete any old `OnMyWayGPS`, `OnMyWayGPS_Grid`, `OpenMapNavKit` and `OpenMapNavKit_Grid` folders in `World of Warcraft\_forever_\Interface\AddOns`.
 3. Unzip so that `Interface\AddOns\OnMyWayGPS` and `Interface\AddOns\OnMyWayGPS_Grid` hold the add-on's files.
 4. Quit the game completely and start it again. A `/reload` is not enough when an update adds files.
@@ -35,7 +35,7 @@ At login, chat shows "v1.0.0 ready". Type `/omw` to open the map and the search,
 
 ## Help with a route that looks wrong
 
-`/omw report` opens a report to copy. Include its output when you report a problem on the add-on's [CurseForge page](https://www.curseforge.com/projects/1827482).
+`/omw report` opens a report to copy. Include its output when you report a problem on the add-on's [CurseForge page](https://www.curseforge.com/wow/addons/onmyway-gps).
 
 ## What changed
 

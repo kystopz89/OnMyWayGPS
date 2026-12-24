@@ -24,6 +24,6 @@ Rebuilding needs Windows, a World of Warcraft: Forever install, and Python 3 wit
 
 ## The rest
 
-- `release/release.py` builds the zip that players download.
+- `release/release.py` builds the zip that players download, and `release/curseforge.py` uploads it. `.github/workflows/release.yml` runs both when a version tag is pushed.
 - `sim-tests/` runs the add-on's route code outside the game. Example, in that folder: `py h.py ghost.lua`. Some tests need files or settings named at their top.
 - `lodestar/` holds the readers for the game's files, from Lodestar.
