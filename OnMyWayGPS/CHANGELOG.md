@@ -13,10 +13,12 @@ First public release.
 - A named level you pick on the map, such as a bridge, keeps its name when you add it as a stop or bring it back with Undo.
 - Reset Window Positions also covers the compass, the docked pane, and the report and welcome windows.
 - The settings are saved under the add-on's new name. Yours are taken over.
-- The test commands /omw questclick and /omw dungeons are gone.
-- Without the Questie addon, Search grays out the kinds that need it and says what to install.
+- The test commands (such as /omw questclick, dungeons, floor, stairs, grid, gate, why and arrow) are no longer in the command list. Collision Routes has its switch in Options > General.
+- Search finds people without the Questie addon: about 2,900 vendors, trainers, innkeepers, flight masters and others are built in.
+- Anyone you talk to is saved for all your characters, with what they do and where you stood. Search leads there from then on, so new or moved people are found too.
+- Without Questie, only quests are grayed out in Search, with a note on what to install.
 - Slider knobs in Options no longer sit past the end of their bar, and each bar ends level with its knob.
-- Two more Known Limits: people and quest search needs Questie, and the add-on is made for the English game client.
+- Two more Known Limits: quest search needs Questie, and the add-on is made for the English game client.
 - Auto order is quicker with a very long list of stops.
 - /omw report also shows faults in the floor tracker. Leaving the continent while recording a gate no longer gives an error.
 

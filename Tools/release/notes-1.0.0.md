@@ -15,5 +15,6 @@ Known limits:
 3. Some new WoW: Forever people have no known height until you talk to them.
 4. Some roads and trails are not mapped yet.
 5. Your place on a zeppelin or boat is an estimate.
-6. Searching for people, services and quests needs the free Questie addon (CurseForge). Without it, Search finds zones, named places, dungeon and raid entrances, and your own places.
-7. Made for the English game client. In other languages your level can be wrong more often.
+6. Searching for quests needs the free Questie addon (CurseForge). Everything else in Search works without it.
+7. Without Questie, Search knows the people of the original game. Some may have moved in WoW: Forever, and new ones are found once you've talked to them.
+8. Made for the English game client. In other languages your level can be wrong more often.

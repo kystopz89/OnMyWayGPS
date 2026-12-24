@@ -326,7 +326,7 @@ function Dest.Nearest(points)
     local best, bestScore
     local playerMap = C_Map.GetBestMapForUnit("player")
     for _, p in ipairs(points) do
-        local t = { mapID = p.mapID, x = p.x, y = p.y }
+        local t = { mapID = p.mapID, x = p.x, y = p.y, met = p.met }
         local d = Dest.DistanceFromPlayer(t)
         local score = d or ((p.mapID == playerMap) and 1e8 or 1e9)
         if not best or score < bestScore then best, bestScore = t, score end
@@ -363,7 +363,7 @@ function Dest.ForEntry(e)
             t.name = e.name
             t.npc = e.id
             t.npcName = e.name
-            t.source = "nearest of " .. #pts .. (#pts == 1 and " spawn" or " spawns")
+            t.source = t.met and "where you last talked to them" or ("nearest of " .. #pts .. (#pts == 1 and " spot" or " spots"))
         end
         return t
     end

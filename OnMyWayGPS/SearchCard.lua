@@ -120,7 +120,7 @@ end
 
 -- A kind that needs Questie while it isn't there: grayed out, and its tooltip says what to do.
 local function Lock(b, key)
-    b.locked = key and not ns.Data.OWN[key] and ns.Data.NeedsQuestie() and true or nil
+    b.locked = key and ns.Data.QUESTIE[key] and ns.Data.NeedsQuestie() and true or nil
     if b.locked then
         b.text:SetTextColor(0.45, 0.45, 0.45)
         if b.tick then b.tick:Hide() end
@@ -302,7 +302,7 @@ local function Redraw()
     elseif not ns.SearchKinds() then
         status:SetText("Nothing selected. Open Filters and pick what to search.")
     elseif n == 0 then
-        status:SetText(note or "Nothing found.")
+        status:SetText(ns.Data.NeedsQuestie() and "Nothing found. " .. ns.Data.NeedsQuestie() or note or "Nothing found.")
     elseif n > ROWS then
         status:SetText(("%d results. Scroll for more, or keep typing."):format(n))
     else
@@ -422,7 +422,7 @@ OpenGroup = function(g)
     end
     local ents = ns.Data.GroupEntries(g, inLog)
     if not ents then
-        note = ns.Data.NeedsQuestie() or "Loading data..."
+        note = "Loading data..."
         Redraw()
         return
     end
@@ -552,11 +552,11 @@ local function ShowDestination(entry)
     if card.navDocked then ns.PlaceDocked() end
 end
 
--- How many kinds are picked and can be (without Questie only some work); nil when none is.
+-- How many kinds are picked and can be (without Questie, quests can't); nil when none is.
 function ns.SearchKinds()
     local n, all, off = 0, 0, ns.Data.NeedsQuestie()
     for _, c in ipairs(ns.Data.CATS) do
-        if not off or ns.Data.OWN[c.key] then
+        if not (off and ns.Data.QUESTIE[c.key]) then
             all = all + 1
             if filters[c.key] then n = n + 1 end
         end
@@ -1193,9 +1193,9 @@ local function Build()
     end)
     card:SetScript("OnShow", function()
         RefreshLog()
-        note = ns.Data.NeedsQuestie() or "Loading data..."
+        note = "Loading data..."
         ns.Data.EnsureIndexes(function()
-            note = ns.Data.NeedsQuestie()
+            note = ns.Data.NeedsQuestie() or ns.Data.Waiting()
             ApplyFilter()
         end, function(msg)
             note = msg

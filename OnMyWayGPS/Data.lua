@@ -1,8 +1,8 @@
 local ADDON, ns = ...
 
 -- Everything that touches Questie lives here, so a Questie change only breaks
--- this file. Questie is optional: without it every call here returns nothing and the rest of
--- NavKit uses the game's own quest data. (The UI never names it.) Questie's internals differ between versions, so each call tries
+-- this file. Questie is optional: without it Search has the people of People.lua (a built-in list and
+-- whoever you've talked to), and the rest of the add-on uses the game's own quest data. Questie's internals differ between versions, so each call tries
 -- both the dot and the colon calling style and every access is guarded.
 local Data = {}
 ns.Data = Data
@@ -22,21 +22,24 @@ local function Call(mod, fname, ...)
     if ok then return r end
 end
 
--- Search's people, services and quests come from Questie. Without it: what to do about that (one line for the
--- window, one for a tooltip); nil when it's there.
+-- Search's quests come from Questie. Without it: what to do about that (one line for the window, one for a
+-- tooltip); nil when it's there.
 function Data.NeedsQuestie()
     if QuestieLoader then return nil end
     local info = (C_AddOns and C_AddOns.GetAddOnInfo) or GetAddOnInfo
     local ok, name, _, _, _, why = pcall(function() return info("Questie") end)
     if ok and name ~= nil and why ~= "MISSING" then
-        return "People and quests need the Questie addon turned on.",
+        return "Quests need the Questie addon turned on.",
             "Questie is installed but turned off. Turn it on in the AddOns list, then /reload."
     end
-    return "People and quests need the free Questie addon (CurseForge).",
+    return "Quests need the free Questie addon (CurseForge).",
         "Install the free Questie addon from CurseForge to search for these."
 end
--- the kinds that work without it (Data.CATS and Data.GROUPS)
-Data.OWN = { zone = true, dungeon = true, myplace = true, dungeons = true, myplaces = true }
+-- the kinds that don't work without it (Data.CATS and Data.GROUPS)
+Data.QUESTIE = { quest = true, log = true }
+local STILL = "Questie is still loading. Reopen this in a moment."
+-- Questie is there, but its quests can't be read yet
+function Data.Waiting() return QuestieLoader and not Data.Index() and STILL or nil end
 
 ----------------------------------------------------------------------
 -- Quest name index (built once, in small slices so the game doesn't hitch)
@@ -61,7 +64,7 @@ function Data.BuildIndex(onDone, onFail)
     local ptrs = db and (db.QuestPointers or db.questPointers or db.questData)
     if type(ptrs) ~= "table" or next(ptrs) == nil then
         if onFail then
-            onFail(Data.NeedsQuestie() or "Questie is still loading. Reopen this in a moment.")
+            onFail(Data.NeedsQuestie() or STILL)
         end
         return
     end
@@ -491,20 +494,139 @@ local function PlaceOf(db, id)
     return placeNames[m]
 end
 
-local npcIndex, npcBuilding
+local npcIndex, npcBuilding, npcSource      -- (npcSource: "questie" or "own")
 local npcPending = {}
 
-function Data.BuildNpcIndex(onDone, onFail)
-    if npcIndex then onDone() return end
+-- What an entry shows and is found by, from its name, title, flags, kinds and place.
+local function Finish(e)
+    e.cats, e.tag = FlagInfo(e.flags)
+    e.trainer = IsTrainer(e.flags, e.kinds)
+    local words = ""
+    for k in pairs(e.kinds or {}) do words = words .. " " .. (KIND_WORDS[k] or k) end
+    e.lname = strlower(e.name)
+    e.text = strlower(e.name .. " " .. e.sub .. " " .. e.tag .. " " .. e.place .. words)
+    e._d = nil
+    return e
+end
+
+-- the services of People.lua (the database's numbering) in the numbering used here
+local OWN_FLAGS = { { 1, "GOSSIP" }, { 2, "QUEST" }, { 4, "VENDOR" }, { 8, "FLIGHT" }, { 16, "TRAINER" }, { 32, "SPIRIT" },
+    { 64, "SPIRIT" }, { 128, "INN" }, { 256, "BANK" }, { 2048, "BATTLE" }, { 4096, "AH" }, { 8192, "STABLE" }, { 16384, "REPAIR" } }
+local function AddFlags(flags, own)
+    for _, o in ipairs(OWN_FLAGS) do
+        local bit1 = F[o[2]]
+        if bit1 ~= 0 and band(own, o[1]) ~= 0 and band(flags, bit1) == 0 then flags = flags + bit1 end
+    end
+    return flags
+end
+local function BothKinds(a, b)
+    if not (a and b) then return a or b end
+    local out = {}
+    for k in pairs(a) do out[k] = true end
+    for k in pairs(b) do out[k] = true end
+    return out
+end
+local function PlaceOfPoints(pts)
+    local m = pts[1] and pts[1].mapID
+    if not m then return "" end
+    if placeNames[m] == nil then
+        local info = C_Map.GetMapInfo(m)
+        placeNames[m] = info and info.name or ""
+    end
+    return placeNames[m]
+end
+
+-- Someone from People.lua: the built-in list and what was seen when you talked to them.
+local function OwnEntry(id)
+    local b, met = ns.People.Base(id), ns.People.Met(id)
+    if not (b or met) then return nil end
+    local e = { kind = "npc", id = id, name = met and met.n or b.name,
+        sub = met and met.s ~= "" and met.s or b and b.sub or "",
+        flags = AddFlags(AddFlags(0, b and b.flags or 0), met and met.f or 0),
+        kinds = BothKinds(KindsOf(id), met and met.k), side = b and b.side or met and met.d or nil,
+        place = PlaceOfPoints(ns.People.Points(id)) }
+    return Finish(e)
+end
+
+-- Someone you've met, put into a finished list: what you saw is added to their entry, or they get one. The same
+-- person listed under another id at the same spot goes out (new people here can have new ids).
+local function PutMet(list, id)
+    local met = ns.People.Met(id)
+    if not met then return end
+    local mine
+    for _, e in ipairs(list) do
+        if e.id == id then mine = e break end
+    end
+    if mine then
+        mine.flags = AddFlags(mine.flags, met.f)
+        mine.kinds = BothKinds(mine.kinds, met.k)
+        if mine.sub == "" then mine.sub = met.s end
+        local place = PlaceOfPoints(Data.NPCPoints(id))
+        if place ~= "" then mine.place = place end
+        Finish(mine)
+    else
+        mine = OwnEntry(id)
+        list[#list + 1] = mine
+    end
+    local spots = ns.People.MetPoints(id)
+    for i = #list, 1, -1 do
+        local e = list[i]
+        if e ~= mine and e.lname == mine.lname then
+            local pts, same = Data.NPCPoints(e.id), 0
+            for _, p in ipairs(pts) do
+                for _, q in ipairs(spots) do
+                    if ns.People.Near(p, q, 100) then same = same + 1 break end
+                end
+            end
+            if #pts > 0 and same == #pts then table.remove(list, i) end
+        end
+    end
+end
+-- (People.lua: you've just talked to someone)
+function Data.PersonMet(id)
+    if npcIndex then PutMet(npcIndex, id) end
+end
+
+local function NpcListDone(list, source)
+    -- (oldest first: of two at the same spot, the one met last stays)
+    local met = {}
+    for id, e in pairs(ns.db and ns.db.metPeople or {}) do met[#met + 1] = { id = id, t = e.t or 0 } end
+    table.sort(met, function(a, b) if a.t ~= b.t then return a.t < b.t end return a.id < b.id end)
+    npcIndex = list
+    for _, o in ipairs(met) do
+        local ok, err = pcall(PutMet, list, o.id)
+        if not ok and ns.LogError then ns.LogError("people list", err) end
+    end
+    npcBuilding, npcSource = false, source
+    local callbacks = npcPending
+    npcPending = {}
+    for _, cb in ipairs(callbacks) do cb() end
+end
+
+local function BuildOwnPeople()
+    local ids, list, pos = ns.People.Ids(), {}, 1
+    local function step()
+        local last = math.min(pos + 99, #ids)
+        for i = pos, last do
+            local ok, e = pcall(OwnEntry, ids[i])
+            if ok and e then list[#list + 1] = e end
+        end
+        pos = last + 1
+        if pos <= #ids then C_Timer.After(0, step) else NpcListDone(list, "own") end
+    end
+    step()
+end
+
+-- The people of Search: Questie's when it's there and ready, else our own (built again once Questie is ready).
+function Data.BuildNpcIndex(onDone)
     local db = Import("QuestieDB")
     local ptrs = db and (db.npcPointers or db.NPCPointers or db.npcData or db.NPCData)
-    if type(ptrs) ~= "table" or next(ptrs) == nil then
-        if onFail then onFail(Data.NeedsQuestie() or "Questie is still loading. Reopen this in a moment.") end
-        return
-    end
+    local ready = type(ptrs) == "table" and next(ptrs) ~= nil
+    if npcIndex and (npcSource == "questie" or not ready) then onDone() return end
     npcPending[#npcPending + 1] = onDone
     if npcBuilding then return end
     npcBuilding = true
+    if not ready then BuildOwnPeople() return end
     ReadFlags()                  -- (the database's own numbering of the NPC flags, before any are read)
 
     local ids = {}
@@ -533,18 +655,11 @@ function Data.BuildNpcIndex(onDone, onFail)
                 if type(name) == "string" and name ~= "" then
                     local sub = NpcField(db, id, "subName")
                     sub = type(sub) == "string" and sub or ""
-                    local cats, tags = FlagInfo(flags)
                     if not kinds and F.TRAINER ~= 0 and band(flags, F.TRAINER) ~= 0 then kinds = KindFromTitle(sub) end
-                    local words = ""
-                    for k in pairs(kinds or {}) do words = words .. " " .. (KIND_WORDS[k] or k) end
-                    local place = PlaceOf(db, id)
-                    local trainer = IsTrainer(flags, kinds)
-                    list[#list + 1] = {
-                        kind = "npc", id = id, name = name, sub = sub, tag = tags, cats = cats, flags = flags,
-                        place = place, kinds = kinds, trainer = trainer,
-                        side = trainer and NpcField(db, id, "friendlyToFaction") or nil,
-                        lname = strlower(name), text = strlower(name .. " " .. sub .. " " .. tags .. " " .. place .. words),
-                    }
+                    list[#list + 1] = Finish({
+                        kind = "npc", id = id, name = name, sub = sub, flags = flags, place = PlaceOf(db, id), kinds = kinds,
+                        side = IsTrainer(flags, kinds) and NpcField(db, id, "friendlyToFaction") or nil,
+                    })
                 end
             end
         end
@@ -552,10 +667,7 @@ function Data.BuildNpcIndex(onDone, onFail)
         if pos <= #ids then
             C_Timer.After(0, step)
         else
-            npcIndex, npcBuilding = list, false
-            local callbacks = npcPending
-            npcPending = {}
-            for _, cb in ipairs(callbacks) do cb() end
+            NpcListDone(list, "questie")
         end
     end
     step()
@@ -625,7 +737,7 @@ function Data.EnsureIndexes(onChange, onMessage)
     Data.BuildPlaces()
     onChange()
     Data.BuildIndex(onChange, onMessage)
-    Data.BuildNpcIndex(onChange, onMessage)
+    Data.BuildNpcIndex(onChange)
 end
 
 local function Matches(e, set)
@@ -673,18 +785,25 @@ function Data.Search(query, catKey, limit)
     return out
 end
 
--- (batch N) a creature's name from the quest database add-on, or nil
+-- (batch N) a creature's name from the quest database add-on, else from People.lua, or nil
 function Data.NPCName(id)
     local db = Import("QuestieDB")
     local ent = db and Call(db, "GetNPC", id)
-    return type(ent) == "table" and type(ent.name) == "string" and ent.name or nil
+    return type(ent) == "table" and type(ent.name) == "string" and ent.name or ns.People.Name(id)
 end
 
+-- Questie's spots of someone (nil without any), and its entry for them.
+function Data.KnownPoints(id)
+    local ent = Call(Import("QuestieDB"), "GetNPC", id)
+    if type(ent) ~= "table" then return nil end
+    local pts = SpawnsToPoints(ent.spawns)
+    return #pts > 0 and pts or nil, ent
+end
+
+-- Where someone is: where you talked to them, else Questie's spots, else the built-in ones.
 function Data.NPCPoints(id)
-    local db = Import("QuestieDB")
-    local ent = Call(db, "GetNPC", id)
-    if type(ent) ~= "table" then return {}, nil end
-    return SpawnsToPoints(ent.spawns), ent
+    local pts, ent = Data.KnownPoints(id)
+    return ns.People.Points(id, pts), ent
 end
 
 local baseProbe = Data.Probe
@@ -709,7 +828,7 @@ function Data.Probe(arg)
     local id = arg:match("^npc%s+(%d+)$")
     if id then
         local pts, ent = Data.NPCPoints(tonumber(id))
-        ns.Print("NPC " .. id .. ":", ent and tostring(ent.name) or "not found",
+        ns.Print("NPC " .. id .. ":", ent and tostring(ent.name) or ns.People.Name(tonumber(id)) or "not found",
             " flags:", ent and tostring(ent.npcFlags) or "?", " spawn points:", #pts)
         return
     end

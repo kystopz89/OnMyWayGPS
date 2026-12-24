@@ -48,7 +48,11 @@ function ns.KStopzMark(win)
         else art:SetTexCoord(0, 1, 0, 1) end
     end
     mark:SetAlpha(0.85)
-    mark:SetScript("OnClick", function() whole = not whole; Paint() end)
+    mark:SetScript("OnClick", function()
+        whole = not whole
+        Paint()
+        if ns.Debug then ns.Debug.LogoClick() end
+    end)
     Paint()
 end
 
@@ -228,7 +232,7 @@ local function Build()
     -- the limits
     local top = at + 248
     Header("Known Limits", top + 10)
-    local limits = Text("GameFontHighlight", "No routes inside dungeons. Level can be wrong on some stairs and floors. Some new people's height is unknown until you talk to them. Some roads and trails aren't mapped. Zeppelin and boat positions are estimates. Searching for people and quests needs the free Questie addon. Made for the English game client.", -top - 44, WIDTH - 80)
+    local limits = Text("GameFontHighlight", "No routes inside dungeons. Level can be wrong on some stairs and floors. Some new people's height is unknown until you talk to them. Some roads and trails aren't mapped. Zeppelin and boat positions are estimates. Searching for quests needs the free Questie addon. Some people may have moved, and new ones are searchable once you've talked to them. Made for the English game client.", -top - 44, WIDTH - 80)
     local boxH = 44 + limits:GetStringHeight() + 10
     Card(top, boxH)
     win:SetHeight(top + boxH + 72)

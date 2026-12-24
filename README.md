@@ -22,7 +22,7 @@ OnMyWay GPS never moves your character. It only draws the way.
 
 - None. It uses the game's own world map and quest data.
 - Works with OpenMap (routes draw on its map) when it's installed.
-- Searching for people, services and quests needs the free Questie addon (CurseForge). Everything else works without it.
+- Searching for quests needs the free Questie addon (CurseForge). Everything else works without it.
 
 ## Install
 
@@ -35,7 +35,7 @@ At login, chat shows "v1.0.0 ready". Type `/omw` to open the map and the search,
 
 ## Help with a route that looks wrong
 
-`/omw report` opens a report to copy. `/omw floor`, `/omw arrow` and `/omw travel why` print what the add-on thinks about where you are, where the arrow aims and why it picked a flight or a walk. Include the output of `/omw report` when you report a problem on the add-on's [CurseForge page](https://www.curseforge.com/projects/1827482).
+`/omw report` opens a report to copy. Include its output when you report a problem on the add-on's [CurseForge page](https://www.curseforge.com/projects/1827482).
 
 ## What changed
 

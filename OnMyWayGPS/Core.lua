@@ -1792,6 +1792,7 @@ local function TryInit()
         { "quest menu", ns.InitQuestMenu },
         { "minimap button", ns.InitMinimapButton },
         { "options", ns.InitOptions },
+        { "extras", function() if ns.Debug then ns.Debug.Init() end end },
         { "arrow", function() if ns.Nav and ns.Nav.KeepArrow then ns.Nav.KeepArrow() end end },
     }
     local failed = {}
@@ -1842,7 +1843,7 @@ frame:SetScript("OnEvent", function(_, event, arg1)
     end
 end)
 
--- Every /omw command, for /omw help and Options > Commands (one list, so they can't drift apart).
+-- Every /omw command (but the ones of Debug.lua), for /omw help and Options > Commands (one list, so they can't drift apart).
 -- { what you type, what it does }
 ns.COMMANDS = {
     { head = "Everyday" },
@@ -1857,7 +1858,7 @@ ns.COMMANDS = {
     { "/omw found", "Marks the stop done when its level isn't sure." },
     { head = "Travel" },
     { "/omw travel [<type> on | off]", "Shows or switches travel types: flight, boat, zeppelin, tram, teleport, hearth, lift, swim." },
-    { "/omw travel why | times | paths [clear]", "Explains this leg, or lists timed flights and learned flight paths." },
+    { "/omw travel times | paths [clear]", "Lists timed flights and learned flight paths." },
     { "/omw hearth [on | off | here | clear | detect]", "The Hearthstone in routes. here saves the inn you're in." },
     { "/omw ships", "Boat and zeppelin times learned from your rides." },
     { head = "Places" },
@@ -1866,13 +1867,6 @@ ns.COMMANDS = {
     { head = "Troubleshooting" },
     { "/omw report", "Opens a report to copy into a bug report." },
     { "/omw status", "Version, OpenMap and setup state." },
-    { "/omw why", "What is keeping your current stop open." },
-    { "/omw arrow", "Where the compass aims, and why." },
-    { "/omw fall", "Your last jump or fall." },
-    { "/omw floor [on | off | below]", "Your building floor, floors in routes on or off, or this map as underground." },
-    { "/omw stairs on | off", "Following your height on stairs, ramps and towers." },
-    { "/omw grid [on | off]", "Collision Routes (on is recommended)." },
-    { "/omw gate", "Recorded ways in and out of places." },
 }
 function ns.PrintHelp()
     ns.Print("Commands (/omw or /navkit):")
@@ -1889,7 +1883,10 @@ SlashCmdList["OPENMAPNAVKIT"] = function(msg)
     cmd = strlower(cmd or "")
     ns.inCommand = true
     C_Timer.After(0.5, function() ns.inCommand = false end)
-    if cmd == "status" or cmd == "info" then
+    local function Unknown() ns.Print("Unknown command: /omw " .. cmd .. ". Type /omw help for the list.") end
+    if ns.Debug and ns.Debug.Locked(cmd) then
+        Unknown()
+    elseif cmd == "status" or cmd == "info" then
         ns.Print("v" .. tostring(ns.VERSION))
         ns.Print(ns.OpenMapLine())
         ns.Print("Stops planned:", ns.stops and #ns.stops or "?")
@@ -1946,6 +1943,6 @@ SlashCmdList["OPENMAPNAVKIT"] = function(msg)
     elseif cmd == "" then
         ns.OpenMapHelp()
     else
-        ns.Print("Unknown command: /omw " .. cmd .. ". Type /omw help for the list.")
+        Unknown()
     end
 end

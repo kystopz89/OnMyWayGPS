@@ -121,7 +121,7 @@ end
 -- From the quest database (when there is one): an innkeeper in the subzone you're bound to, when there's exactly one.
 function H.AutoDetect(verbose)
     local bind = Bind()
-    if not bind or H.detecting or not ns.Data then return end
+    if not bind or H.detecting or not ns.Data or not QuestieLoader then return end
     H.detecting = true
     ns.Data.BuildNpcIndex(function()
         H.detecting = false

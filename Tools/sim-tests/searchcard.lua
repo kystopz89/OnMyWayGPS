@@ -34,21 +34,22 @@ local function open(questie,state)
  local mine={} for i,n in ipairs{'Home','Bank Alt'} do mine[i]={kind='myplace',id=n,name=n,lname=n:lower(),text=n:lower(),cats={myplace=true},tag='My place',sub='',place='Durotar'} end
  ns.Entrances=setmetatable({Places=function() return mine end,Instances=function() return {{kind='dungeon',id=1,name='Ragefire Chasm',lname='ragefire chasm',text='ragefire chasm',cats={dungeon=true},tag='Dungeon',sub='',place=''}} end,List=function() return {} end,Remove=function(e) removed=type(e)=='table' and e.name or e end,RemovePlace=function(e) removed=type(e)=='table' and e.name or e end},{__index=function() return function() return nil end end})
  ns.Dest={ForEntry=function(e) return {name=e.name,mapID=1411,x=.5,y=.5} end,DistanceFromPlayer=function() return 10 end}
- for _,f in ipairs{'Data.lua','SearchCard.lua'} do assert(loadfile(ADDONDIR..'/'..f))('X',ns) end
+ ns.npcPeople='6929;135;;Innkeeper Gryshka;Innkeeper;1 1634 -4439\n' ns.MapFromWorld=function() return 1411,.5,.5 end ns.AreaAt=function() end
+ for _,f in ipairs{'People.lua','Data.lua','SearchCard.lua'} do assert(loadfile(ADDONDIR..'/'..f))('X',ns) end
  ns.InitSearchCard() ns.ShowSearchCard() for _,f in ipairs(all) do if f.sc.OnShow and #f.sc.OnShow>=2 then f:Fire('OnShow') end end run()
 end
 local function find(t) for _,f in ipairs(all) do if type(f)=='table' and rawget(f,'text') and f.text.text_==t and f.sc.OnClick and f:IsVisible() then return f end end end
 local function has(t) for _,f in ipairs(all) do if f.text_ and tostring(f.text_):find(t,1,true) and f:IsVisible() then return f.text_ end end end
 local function box() for _,f in ipairs(all) do if f.sc.OnTextChanged then return f end end end
 local function tip(b) GameTooltip.text_,GameTooltip.lines=nil,nil b:Fire('OnEnter') return tostring(GameTooltip.text_)..tostring(GameTooltip.lines) end
-for _,c in ipairs{{'missing','Install the free Questie addon from CurseForge','free Questie addon (CurseForge)'},{'disabled','Turn it on in the AddOns list','Questie addon turned on'}} do
+for _,c in ipairs{{'missing','Install the free Questie addon from CurseForge','Quests need the free Questie addon'},{'disabled','Turn it on in the AddOns list','Quests need the Questie addon turned on'}} do
  open(nil,c[1]) local n,g=0,0 for _,k in ipairs(ns.Data.GROUPS) do local b=find(k.label) n=n+1 if b and b.locked then g=g+1 end if not b then print('no pill',k.label) end end
- chk(c[1]..': all kinds but Dungeons and Raids are gray',n==20 and g==19 and not find('Dungeons and Raids').locked,g..' of '..n)
- local b=find('Innkeepers') chk(c[1]..': the tooltip says what to do',tip(b):find(c[2],1,true),tip(b)) chk(c[1]..': no tooltip on a kind that works',tip(find('Dungeons and Raids'))=='nilnil')
- chk(c[1]..': the hint line',has(c[3]),has(c[3])) chk(c[1]..': nothing says Loading',not has('Loading')) b:Fire('OnClick') run() chk(c[1]..': a click on a gray kind does nothing',not has('Loading') and find('Innkeepers'))
- chk(c[1]..': Filters counts what works',has('Filters (3/3)'),has('Filters'))
- box():SetText('doras') run() chk(c[1]..': a place is still found',has('Doras Rest')) box():SetText('thrall') run() chk(c[1]..': a person: the hint',has(c[3])) box():SetText('') run()
- find('Filters (3/3)'):Fire('OnClick') local f1,f2=find('Vendors'),find('My Places') chk(c[1]..': in Filters, Vendors is gray with the tooltip and stays as it is',f1 and f1.locked and tip(f1):find(c[2],1,true) and (f1:Fire('OnClick') or ns.db.filters.vendor)) find('Places'):Fire('OnClick') chk(c[1]..': and Places still switches',not ns.db.filters.zone and has('Filters (2/3)')) find('Places'):Fire('OnClick') find('Filters (3/3)'):Fire('OnClick')
+ chk(c[1]..': only Quests in Your Log is gray',n==20 and g==1 and find('Quests in Your Log').locked,g..' of '..n)
+ local b=find('Quests in Your Log') chk(c[1]..': the tooltip says what to do',tip(b):find(c[2],1,true),tip(b)) chk(c[1]..': no tooltip on a kind that works',tip(find('Dungeons and Raids'))=='nilnil')
+ chk(c[1]..': the hint line',has(c[3]),has(c[3])) chk(c[1]..': nothing says Loading',not has('Loading')) b:Fire('OnClick') run() chk(c[1]..': a click on a gray kind does nothing',not has('Loading') and find('Innkeepers')) find('Innkeepers'):Fire('OnClick') run() chk(c[1]..': Innkeepers lists the built-in one',has('Innkeeper Gryshka')) box():SetText('x') run() box():SetText('') run()
+ chk(c[1]..': Filters counts what works',has('Filters (11/11)'),has('Filters'))
+ box():SetText('doras') run() chk(c[1]..': a place is still found',has('Doras Rest')) box():SetText('thrall') run() chk(c[1]..': nobody found: says so, with the hint',has('Nothing found. ') and has(c[3])) box():SetText('gryshka') run() chk(c[1]..': a built-in person is found',has('Innkeeper Gryshka')) box():SetText('') run()
+ find('Filters (11/11)'):Fire('OnClick') local f1=find('Quests') chk(c[1]..': in Filters, Quests is gray with the tooltip and stays as it is',f1 and f1.locked and tip(f1):find(c[2],1,true) and (f1:Fire('OnClick') or ns.db.filters.quest)) find('Places'):Fire('OnClick') chk(c[1]..': and Places still switches',not ns.db.filters.zone and has('Filters (10/11)')) find('Places'):Fire('OnClick') find('Filters (11/11)'):Fire('OnClick')
  find('Dungeons and Raids'):Fire('OnClick') run() chk(c[1]..': Dungeons and Raids opens',has('Ragefire Chasm'))
 end
 open({ImportModule=function() return {} end}) chk('still loading: says so',has('still loading'),has('still loading')) chk('still loading: nothing gray',find('Innkeepers') and not find('Innkeepers').locked)

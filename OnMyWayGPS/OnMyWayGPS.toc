@@ -18,6 +18,7 @@ Data\Bridges.lua
 Data\RoadLinks.lua
 Data\Travel.lua
 Data\NpcKinds.lua
+Data\NpcPeople.lua
 Data\NpcHeights.lua
 Data\ObjectHeights.lua
 Data\Places.lua
@@ -28,6 +29,7 @@ NavTerrain.lua
 Progress.lua
 Aboard.lua
 RideMark.lua
+People.lua
 Data.lua
 Destination.lua
 Entrances.lua
@@ -46,6 +48,7 @@ RoutePanel.lua
 QuestMenu.lua
 MapClicks.lua
 SearchCard.lua
+Debug.lua
 Options.lua
 Welcome.lua
 Buttons.lua

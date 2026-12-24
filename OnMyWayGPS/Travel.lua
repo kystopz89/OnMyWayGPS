@@ -1080,7 +1080,7 @@ function T.Command(rest)
             if k.key == kind then T.Set(kind, onoff == "on") return end
         end
     end
-    if rest == "why" then T.Why() return end
+    if rest == "why" and ns.Debug and ns.Debug.On() then T.Why() return end
     if rest == "times" then
         -- (batch 32) the flights NavKit has timed, and what came of the last one it watched
         local lt = DB().flightTimes or {}
@@ -1124,7 +1124,7 @@ function T.Command(rest)
     ns.Print(("Flight points known: %d. Speed used for walking: %.1f yd/s%s."):format(n, T.Speed(),
         T.Speed() > RUN_SPEED and " (your mount)" or ""))
     if not ns.travel then ns.Print("|cffff5555Travel data missing|r (Data\\Travel.lua).") end
-    ns.Print("/omw travel <flight|boat|zeppelin|tram|teleport|hearth|lift|swim> <on|off>.  /omw travel why  explains the travel choice for the leg you're on.  /omw travel times  lists the flights OnMyWay GPS has timed.  /omw travel paths  lists the flight paths learned from your flights.")
+    ns.Print("/omw travel <flight|boat|zeppelin|tram|teleport|hearth|lift|swim> <on|off>.  /omw travel times  lists the flights OnMyWay GPS has timed.  /omw travel paths  lists the flight paths learned from your flights.")
 end
 
 ----------------------------------------------------------------------

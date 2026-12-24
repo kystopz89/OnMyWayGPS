@@ -10,6 +10,7 @@ Copyright (C) 2026 KStopz
 
 - Source: https://github.com/cmangos/classic-db (file `ClassicDB_1_12_1_z2815.sql.gz`). License: `LICENSE-classic-db.md`.
 - `Data\NpcHeights.lua`: where people stand and how high.
+- `Data\NpcPeople.lua`: the people Search knows: names, titles, services and places.
 - `Data\NpcKinds.lua`: which people are which kind of trainer or vendor.
 - `Data\ObjectHeights.lua`: where quest objects are and how high.
 - `Data\Instances.lua`: dungeon and raid entrances.

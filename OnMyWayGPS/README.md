@@ -1,6 +1,6 @@
 # OnMyWay GPS
 
-Turn-by-turn walking routes, search and trip planning for the world map on WoW: Forever. It needs no other add-ons, and also works with OpenMap when it's installed. Searching for people, services and quests needs the free Questie addon.
+Turn-by-turn walking routes, search and trip planning for the world map on WoW: Forever. It needs no other add-ons, and also works with OpenMap when it's installed. Searching for quests needs the free Questie addon.
 
 ## Install or update
 

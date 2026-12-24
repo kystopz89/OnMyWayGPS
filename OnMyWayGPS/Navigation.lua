@@ -4765,3 +4765,14 @@ function Nav.ProbeLine()
     end
     ns.Print("Route active:", tostring(route ~= nil), " planned stops:", ns.stops and #ns.stops or 0)
 end
+
+-- (for Debug.lua) the stop you're heading to: the stop, its place in the world, the floor it's on (nil = the
+-- ground) and how that is known
+function Nav.StopLevel()
+    local t = Current()
+    if not t then return nil end
+    local c, n, w = StopWorld(t)
+    if not c then return t end
+    local place, how = StopFloor(t, c, n, w)
+    return t, c, n, w, place, how
+end

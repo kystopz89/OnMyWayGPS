@@ -357,7 +357,7 @@ local function Build()
         Check(p, -248, "Show Other Faction Trainers in Search", { "On: Search lists trainers of both factions.", "Off: trainers who only serve the other faction are left out." },
             function() return ns.db and ns.db.showOtherTrainers and true or false end,
             function(v) if ns.db then ns.db.showOtherTrainers = v or nil end; if ns.RefreshSearch then ns.RefreshSearch() end end)
-        Check(p, -276, "Collision Routes (Recommended)", { "Recommended: leave this on.", "On (the default): walking routes use a finer map made from the game's own walls, buildings, props and water, and keep closer to roads. Uses about 45 to 65 MB more memory. The game may pause for a moment when you switch it on.", "Off: the usual routes. The memory is freed at the next login or /reload. Same as /omw grid on | off." },
+        Check(p, -276, "Collision Routes (Recommended)", { "Recommended: leave this on.", "On (the default): walking routes use a finer map made from the game's own walls, buildings, props and water, and keep closer to roads. Uses about 45 to 65 MB more memory. The game may pause for a moment when you switch it on.", "Off: the usual routes. The memory is freed at the next login or /reload." },
             function() return ns.db and ns.db.walkGrid and true or false end,
             function(v) if ns.WalkGrid then ns.WalkGrid.Set(v) end end)
         Check(p, -304, "Show the Recalculating Symbol on the Minimap", { "On (the default): turning arrows circle your marker on the minimap while a new line is on its way.", "Off: no arrows on the minimap. They still show in the compass, on the world map and in the Trip window." },
@@ -403,7 +403,7 @@ local function Build()
         reset:SetScript("OnClick", function()
             if ns.db then
                 for _, k in ipairs({ "searchCard", "searchScreen", "stopsPanel", "routePanel", "tripScreen", "optionsWin", "reportWin", "welcomeWin",
-                    "arrowPos", "btnPos", "miniBtnAngle", "dockW", "dockSplit", "dockSide" }) do ns.db[k] = nil end
+                    "arrowPos", "btnPos", "miniBtnAngle", "debugWin", "dockW", "dockSplit", "dockSide" }) do ns.db[k] = nil end
             end
             ns.Print("Window positions reset. Type /reload to apply.")
         end)
@@ -1236,7 +1236,10 @@ local function Build()
                 "A double-click that can't work says why in chat: no walkable way, or a window in the way (silent with Chat Messages on None). /omw report has details to send.",
                 "Search: the magnifier on the map, the Trip window or the minimap button's menu.",
                 "It finds quests, people, trainers, vendors, innkeepers, flight masters, banks, auction houses, stable masters, zones, named places, dungeon and raid entrances, and My Places.",
-                "People, services and quests need the free Questie addon (from CurseForge). Without it those kinds are grayed out, and Search still finds zones, named places, entrances and My Places.",
+                "Quests need the free Questie addon (from CurseForge). Without it they're grayed out, and everything else works.",
+                "People: about 2,900 vendors, trainers, innkeepers and others are built in, from the original game. With Questie, its own list is used instead.",
+                "Anyone you talk to is saved for all your characters: name, what they do, and where you stood. Search then leads there, not to the older spot. New WoW: Forever people show up this way.",
+                "Somebody moved? Talk to them again and the new spot replaces the old one.",
                 "Ore, herbs and books aren't in Search: double-click their icon on the map.",
                 "Keybindings page: your keys for Search and the Trip window, and a button to the game's Key Bindings.",
             } },
@@ -1267,7 +1270,7 @@ local function Build()
                 "Right-click a quest in the map's quest list, or Alt-click one in a tracker: Route to This Quest or Add to Trip.",
                 "/omw tour adds every quest in your log as a stop.",
                 "Kill and gather quests aim for the middle of their targets (turn off in General).",
-                "A stop for a person ends within 8 yards with at most 12 yards of line left to walk (no lift or portal between), or when you talk to or target them. /omw why says what keeps a stop open.",
+                "A stop for a person ends within 8 yards with at most 12 yards of line left to walk (no lift or portal between), or when you talk to or target them.",
                 "A stop for a named place (town, city quarter, farm) ends with 15 yards or less to walk. Undercity's Magic, Rogues' and War Quarters and The Apothecarium lead to the way in.",
             } },
             { "Floors and Levels", {
@@ -1275,7 +1278,7 @@ local function Build()
                 "Solid line: walkable from here. Dotted: after a lift, portal or level change, a short steep climb, or a guess.",
                 "\"No Known Route\": no way was found for all or part of the walk. The dotted part is a guess, so find your own way.",
                 "Double-click where floors stack and a list asks which level. It lists only levels with somewhere to stand (no roofs), and says when it opened because a person's level isn't known. \"Underground, 60 yd down\" is measured from the ground there, whichever map you click.",
-                "Your height is followed on stairs, ramps and towers, through jumps, falls, step-offs and short drops onto ramps or ledges (needs Collision Routes). Wrong level? /omw stairs off uses the older way.",
+                "Your height is followed on stairs, ramps and towers, through jumps, falls, step-offs and short drops onto ramps or ledges (needs Collision Routes).",
                 "\"Level not known\" in the compass: use Pick Level, Above, Below or Found in the Trip window.",
                 "A quest icon on either map leads to its own giver or turn-in, on their level when known.",
                 "Talking to someone saves their level for next time, when the add-on is sure of yours.",
@@ -1295,7 +1298,6 @@ local function Build()
             { "Zeppelins and Ships", {
                 "Tower: \"On the platform\" near the docking strip, \"On board\" on the docked zeppelin. Dock: \"At the dock\" within 20 yards, \"On board\" after a second on the boat. With Water Walking or Levitate on, only when its learned times say it's in, or once it moves.",
                 "Ship times are learned from your rides; \"~\" means worked out from the other stop. /omw ships lists them.",
-                "Fell off a tower? /omw fall shows what the add-on made of it.",
                 "A trip started while riding or on a docked zeppelin begins with that ride.",
                 "Stayed past your stop or boarded the wrong one? The trip is reworked: this ride, the way back, then the walk. The same after a portal to another continent.",
                 "On board, both maps show the ship from above, true to size and heading, under your arrow, with the ride's line starting at a dot on its nose. It shows before it leaves. In the Deeprun Tram the minimap shows your train.",
@@ -1330,7 +1332,8 @@ local function Build()
                 "Some new WoW: Forever people have no known height until you talk to them.",
                 "Some roads and trails aren't mapped yet.",
                 "Your place on a zeppelin or boat is an estimate.",
-                "Searching for people, services and quests needs the free Questie addon.",
+                "Searching for quests needs the free Questie addon.",
+                "Without Questie, some built-in people may have moved, and new ones are found once you've talked to them.",
                 "Made for the English game client. In other languages your level can be wrong more often.",
             } },
             { "Other Things", {
@@ -1354,6 +1357,55 @@ local function Build()
         child:SetHeight(math.max(10, t:GetStringHeight() + 8))
         p:HookScript("OnShow", function() child:SetHeight(math.max(10, t:GetStringHeight() + 8)) end)
     end)
+
+    -- Debug: only there while debug mode is on (Debug.lua)
+    local debugPage
+    if ns.Debug then
+        AddPage("Debug", function(p)
+            local off = CreateFrame("Button", nil, p, "UIPanelButtonTemplate")
+            off:SetSize(150, 24)
+            off:SetPoint("TOPLEFT", 0, -26)
+            off:SetText("Turn Off Debug Mode")
+            local function Fit() local fs = off:GetFontString() if fs then off:SetWidth(fs:GetStringWidth() + 24) end end
+            Fit()
+            p:HookScript("OnShow", Fit)
+            Tip(off, "Turn Off Debug Mode", { "Click: this page, its drawings and its commands are gone.", "Back on: three double-clicks in a row on the small logo in this window's corner." })
+            off:SetScript("OnClick", function() ns.Debug.Set(false) end)
+            for i, l in ipairs(ns.Debug.LAYERS) do
+                Check(p, -30 - i * 28, l.label, l.tip, function() return ns.db and ns.db[l.key] end, function(v) ns.Debug.SetLayer(l.key, v) end)
+            end
+            local h = p:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+            h:SetPoint("TOPLEFT", 0, -186)
+            h:SetText("Debug Commands")
+            local sf = CreateFrame("ScrollFrame", nil, p, "UIPanelScrollFrameTemplate")
+            sf:SetPoint("TOPLEFT", 0, -206)
+            sf:SetPoint("BOTTOMRIGHT", -24, 0)
+            ns.ThemedScroll(sf)
+            local child = CreateFrame("Frame", nil, sf)
+            child:SetSize(350, 10)
+            sf:SetScrollChild(child)
+            local t = child:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            t:SetPoint("TOPLEFT", 0, 0)
+            t:SetWidth(350)
+            t:SetJustifyH("LEFT")
+            t:SetSpacing(2)
+            local lines = {}
+            for _, c in ipairs(ns.Debug.COMMANDS) do lines[#lines + 1] = "|cffffffff" .. c[1] .. "|r\n   |cffbbbbbb" .. c[2] .. "|r" end
+            t:SetText(table.concat(lines, "\n"))
+            local function Fit() child:SetHeight(math.max(10, t:GetStringHeight() + 8)) end
+            Fit()
+            p:HookScript("OnShow", Fit)
+        end)
+        debugPage = #pages
+        -- (set apart from the other tabs: at the bottom of the column)
+        tabs[debugPage]:ClearAllPoints()
+        tabs[debugPage]:SetPoint("BOTTOMLEFT", 14, 20)
+        tabs[debugPage]:SetShown(ns.Debug.On())
+        function ns.ShowDebugPage(on)
+            tabs[debugPage]:SetShown(on and true or false)
+            if not on and selected == debugPage then Select(1) end
+        end
+    end
 
     -- (opens the options window on a page by its name: the welcome window's How to Use button)
     function ns.OpenOptionsPage(name)
@@ -1538,6 +1590,7 @@ local function Build()
                 for word in q:gmatch("%S+") do
                     if not e.hay:find(word, 1, true) then all = false break end
                 end
+                if e.page == debugPage and not ns.Debug.On() then all = false end
                 local key = e.page .. "/" .. e.label
                 if all and not seen[key] then
                     seen[key] = true

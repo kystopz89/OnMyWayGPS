@@ -1530,3 +1530,101 @@ function WG.CellNodes(c, x, y)
     for j = 0, Cnt(cell) - 1 do out[#out + 1] = cell * 8 + j end
     return out
 end
+-- The road cells of cluster ci as a set of (row * CL + col) inside it, or nil. Reads the data by itself: the
+-- searches' unpacked clusters are left alone. (Debug.lua)
+function WG.RoadCells(c, ci)
+    local d = ns.walkgrid and ns.walkgrid[c]
+    local blob = d and d.c[ci]
+    if not blob then return nil end
+    local rl, rec = unb64(blob[1]), nil
+    local CL = d.CL
+    local hcl, wcl = min(CL, d.HC - floor(ci / d.WK) * CL), min(CL, d.WC - ci % d.WK * CL)
+    local total = hcl * wcl
+    local out, any = {}, false
+    local idx, ri, pos = 0, 1, 1
+    while idx < total do
+        local b = rl:byte(ri)
+        ri = ri + 1
+        local sym, run = floor(b / 14), b % 14 + 1
+        for i = idx, idx + run - 1 do
+            local road = sym >= 9 and sym <= 16
+            if sym == 17 then
+                rec = rec or unb64(blob[2])
+                local k = rec:byte(pos)
+                pos = pos + 1
+                for j = 0, k - 1 do
+                    if rec:byte(pos) >= 128 then road = true end
+                    pos = pos + nodeLen(rec, pos, j == 0)
+                end
+            end
+            if road then out[floor(i / wcl) * CL + i % wcl], any = true, true end
+        end
+        idx = idx + run
+    end
+    return any and out or nil
+end
+-- What can be walked to from a spot (height z, nil = its ground) without leaving the square of `yd` yards round it:
+-- { N, W (its north-west corner), size (yards a cell), n (cells a side), g[i] = 1 walkable, 2 water, nil blocked or
+-- not reached, v[i] / h[i] = a wall on the cell's east / south side, z (your node's height), kind (PieceKind's
+-- word), loose = no node here: every known cell counts }, i = row * n + col. `pause` may yield. (Debug.lua)
+function WG.Near(c, x, y, z, yd, pause)
+    if not Use(c) then return nil end
+    local g = G
+    local function rest() if pause then pause() end G = g end
+    local WC = g.WC
+    local k = floor(yd / 4)
+    local n = 2 * k + 1
+    local top, left = floor((g.N1 - x) / 4) - k, floor((g.W1 - y) / 4) - k
+    local out = { N = g.N1 - top * 4, W = g.W1 - left * 4, size = 4, n = n, g = {}, v = {}, h = {} }
+    local at = {}
+    local function put(u)
+        local cell = floor(u / 8)
+        local r, col = floor(cell / WC) - top, cell % WC - left
+        if r < 0 or col < 0 or r >= n or col >= n then return false end
+        local i = r * n + col
+        at[i] = at[i] or {}
+        at[i][#at[i] + 1] = u
+        return true
+    end
+    local s = NodeAt(x, y, z, not z and UpperZs(ns.Floors, c, x, y) or nil)
+    if s then
+        out.z, out.kind = Zof(s), WG.PieceKind(c, x, y, Zof(s))
+        G = g
+        local seen, q, tmp, i = { [s] = true }, { s }, {}, 1
+        put(s)
+        while q[i] do
+            if i % 64 == 0 then rest() end
+            for j = 1, orth(q[i], tmp, 0) do
+                local v = tmp[j]
+                if not seen[v] then
+                    seen[v] = true
+                    if put(v) then q[#q + 1] = v end
+                end
+            end
+            i = i + 1
+        end
+    else
+        out.loose = true
+        for r = max(0, top), min(g.HC - 1, top + n - 1) do
+            rest()
+            for col = max(0, left), min(WC - 1, left + n - 1) do
+                local cell = r * WC + col
+                for j = 0, Cnt(cell) - 1 do put(cell * 8 + j) end
+            end
+        end
+    end
+    rest()
+    for i, list in pairs(at) do
+        local wet, e, so = true, false, false
+        for _, u in ipairs(list) do
+            local em, sm, w = Info(u)
+            if not w then wet = false end
+            if em > 0 then e = true end
+            if sm > 0 then so = true end
+        end
+        out.g[i] = wet and 2 or 1
+        if not e and i % n < n - 1 and at[i + 1] then out.v[i] = true end
+        if not so and at[i + n] then out.h[i] = true end
+    end
+    return out
+end

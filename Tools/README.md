@@ -12,7 +12,7 @@ Rebuilding needs Windows, a World of Warcraft: Forever install, and Python 3 wit
 | `RoadLinks.lua` | `roads/gen_road_links.py` |
 | `Places.lua`, `Areas0/1.lua` | `roads/gen_places.py` |
 | `Travel.lua` | `roads/gen_travel.py` |
-| `NpcHeights.lua`, `NpcKinds.lua`, `ObjectHeights.lua`, `Instances.lua` | `npcs/` |
+| `NpcHeights.lua`, `NpcKinds.lua`, `NpcPeople.lua`, `ObjectHeights.lua`, `Instances.lua` | `npcs/` |
 | `OnMyWayGPS_Grid/Data/WalkGrid0/1.lua` | `roads/walkgrid/gen_world.py`, then `build_world.py`; hand-traced lines in `trails.txt`, `bridges.txt`, `notroad.txt`; lifts in `elevators.txt`, `lifts_old.txt` |
 | Pictures in `Media` | `ui/`, except the logos |
 

@@ -73,7 +73,7 @@ for _, f in ipairs({ "Core.lua", "RoutePanel.lua", "SearchCard.lua", "Buttons.lu
 local function run() while #timers > 0 do local t = timers; timers = {}; for _, fn in ipairs(t) do fn() end end end
 ns.db = { winStyle = "minimal", accent = "class" }
 ns.Data = { CATS = { { key = "quest", label = "Quests" } }, GROUPS = {}, GroupEntries = function() return {} end,
-  EnsureIndexes = function(done) done() end, Search = function() return {} end }
+  EnsureIndexes = function(done) done() end, NeedsQuestie = function() end, QUESTIE = {}, Waiting = function() end, Search = function() return {} end }
 ns.ROAD_PREFS = { { key = "strong", label = "Strong" } }; ns.RoadPref = function() return ns.ROAD_PREFS[1] end
 ns.stops = { { name = "A", mapID = 1, x = .5, y = .5 } }
 for _, f in ipairs(frames) do if f.scripts.OnEvent then pcall(f.scripts.OnEvent, f, "PLAYER_LOGIN") end end
